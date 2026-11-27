@@ -114,7 +114,7 @@ It stays a draft until the SSG agrees it — the student and their family should
     if (String(url).startsWith(PROXY_URL)) {
       const body = opts && opts.body ? String(opts.body) : '';
       if (body === '{}') return new Response('{"error":{"message":"Model not allowed"}}', { status: 400 }); // password check
-      await new Promise(r => setTimeout(r, 300));
+      await new Promise(r => setTimeout(r, window.SHOWCASE_DELAY || 300));
       const r = replies[Math.min(turn++, replies.length - 1)];
       return new Response(JSON.stringify({ content: [{ type: 'text', text: JSON.stringify(r) }], stop_reason: 'end_turn' }),
         { status: 200, headers: { 'Content-Type': 'application/json' } });
