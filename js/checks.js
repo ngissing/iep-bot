@@ -12,6 +12,9 @@ const DEFICIT = ['will stop','will not ','will cease','will refrain','will avoid
 const CONDITION = 'dyslexi\\w*|dyscalculi\\w*|dysgraphi\\w*|dyspraxi\\w*|ADHD|autism|autistic|ASD|asperger\\w*|FASD|tourette\\w*|anxiety|depression|intellectual disability|language disorder|DLD|auditory processing|selective mutism|OCD|PTSD|their diagnosis|their condition|their disability';
 const DIAGNOSIS_GOAL = new RegExp(`\\b(manage|overcome|reduce|control|improve|address|fix|treat|cure|minimis\\w*|combat)\\b[^.]{0,24}\\b(${CONDITION})\\b`, 'i');
 const CODE_RE = /\bVC2[A-Z0-9]{4,9}\b/g;
+/* Yes/no test for "contains a code". Must NOT be the /g regex above: a global regex's .test()
+   remembers where it stopped, so checking several goals in a row alternately missed real codes. */
+const HAS_CODE = /\bVC2[A-Z0-9]{4,9}\b/;
 
 function check(){
   const E=[], W=[], P=[];
@@ -34,13 +37,13 @@ function check(){
     else {
       const isPDS = /Personal Development Skills/i.test(A.ltg);
       const isVPC = /\bVPC\b/i.test(A.ltg);
-      if (!CODE_RE.test(A.ltg) && !/to be confirmed/i.test(A.ltg) && !isPDS && !isVPC)
+      if (!HAS_CODE.test(A.ltg) && !/to be confirmed/i.test(A.ltg) && !isPDS && !isVPC)
         W.push(`${name}: long-term goal cites no curriculum code — the template asks for one ("comes from the Curriculum with code").`);
       else if (isVPC && !/Unit\s*\d+\s*Module\s*\d+/i.test(A.ltg))
         W.push(`${name}: VPC citation needs a Unit and Module (e.g. "Unit 1 Module 2").`);
       else if (a==='wellbeing' && isPDS && !isVPC && !/Unit\s*\d+\s*Outcome\s*\d+/i.test(A.ltg))
         W.push(`${name}: PDS citation needs a Unit and Outcome (e.g. "Unit 1 Outcome 2").`);
-      else if (CODE_RE.test(A.ltg) && !FAMILY[a].test(A.ltg))
+      else if (HAS_CODE.test(A.ltg) && !FAMILY[a].test(A.ltg))
         W.push(`${name}: anchored to a code from the wrong learning area for this part of the plan.`);
     }
     if (a==='wellbeing' && /VC2HP\d+M/.test(A.ltg + JSON.stringify(A.goals)))

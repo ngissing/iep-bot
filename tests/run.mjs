@@ -133,3 +133,13 @@ test('every app script compiles (catches typos like an unescaped quote)', () => 
   assert.ok(scripts.length > 10, 'expected the app scripts in index.html');
   for (const s of scripts) assert.doesNotThrow(() => new vm.Script(read(s), { filename: s }), `${s} has a syntax error`);
 });
+
+test('three coded long-term goals all count as curriculum-linked (regex lastIndex bug)', () => {
+  const p = goodPlan();
+  p.areas.numeracy = { ...goodPlan().areas.literacy, ltg: 'x\nCurriculum link: ' + code('VC2M') };
+  p.areas.wellbeing = { ...goodPlan().areas.literacy, ltg: 'x\nCurriculum link: ' + code('VC2CP') };
+  app.setPlan(p);
+  const g = app.scoreRubric().find(i => i.n === 5);
+  assert.doesNotMatch(g.why, /lacks a curriculum/);
+  for (let i = 0; i < 3; i++) assert.doesNotMatch(runCheck(p).html, /cites no curriculum code/);
+});

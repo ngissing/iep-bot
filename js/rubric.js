@@ -21,7 +21,7 @@ function scoreRubric(){
 
   const measurable = anyGoal.every(g=>{ const s=(g.success||'').toLowerCase();
     return /\d|%/.test(s) && !VAGUE.some(v=>s.includes(v)); });
-  const linkedLTG = filled.every(a=>A[a].ltg && (CODE_RE.test(A[a].ltg) || /Personal Development|VPC|to be confirmed/i.test(A[a].ltg)));
+  const linkedLTG = filled.every(a=>A[a].ltg && (HAS_CODE.test(A[a].ltg) || /Personal Development|VPC|to be confirmed/i.test(A[a].ltg)));
   const stgAreSubskills = filled.every(a=>A[a].ltg && A[a].goals.length);
   const strategiesComplete = filled.every(a=>A[a].strategies.length && A[a].strategies.every(s=>['TEACH','PRACTISE','REINFORCE','SSG'].every(m=>(s.strategies||'').toUpperCase().includes(m+':'))));
   const evalHasEvidence = filled.every(a=>{ const e=(A[a].evaluate||'').toLowerCase();
