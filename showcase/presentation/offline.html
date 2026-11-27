@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<!-- Generated from index.html (the published version). Edit index.html, then re-run the snippet in showcase/README.md. -->
+<title>IEP Goal Builder Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Open+Sans:wght@400;600;700&family=Kaushan+Script&display=swap">
+<style>
+/* Layout: one large navy world. The Student Support Group sits at the centre; the app's
+   steps orbit it on a gold route. The camera flies frame to frame (Prezi-style). */
+:root{
+  --night:#121a2b;      /* the world */
+  --navy:#222C43;       /* NEFLN navy */
+  --panel:#1b2438;      /* frames */
+  --line:rgba(156,167,194,.20);
+  --ink:#f3f5fa;        /* headings */
+  --muted:#b9c2d8;      /* body */
+  --peri:#9CA7C2;
+  --gold:#D8AE6E;       /* NEFLN gold: the route and the human voice */
+  --red:#BC3A3A;        /* NEFLN red: used once per frame at most */
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Open Sans',Arial,sans-serif;
+  --hand:'Kaushan Script','Segoe Script',cursive;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--muted);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;overflow:hidden;cursor:pointer;
+  background:radial-gradient(1200px 800px at 50% 40%, #18223a 0%, var(--night) 70%)}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#world.moving{will-change:transform}
+.dots{position:absolute;left:-7000px;top:-7000px;width:14000px;height:14000px;
+  background-image:radial-gradient(rgba(156,167,194,.16) 2px, transparent 2.5px);background-size:120px 120px}
+svg.route{position:absolute;left:-7000px;top:-7000px;width:14000px;height:14000px;overflow:visible;pointer-events:none}
+.track{fill:none;stroke:rgba(216,174,110,.14);stroke-width:10;stroke-dasharray:4 34;stroke-linecap:round}
+.seg{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.05,.3,1)}
+.spoke{stroke:rgba(156,167,194,.10);stroke-width:6;stroke-dasharray:2 26;stroke-linecap:round}
+
+/* ---- frames ---- */
+.frame{position:absolute;box-sizing:border-box;background:var(--panel);border:2px solid var(--line);border-radius:36px;
+  padding:90px 96px;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:80px;align-items:center;
+  box-shadow:0 60px 120px rgba(0,0,0,.35);transition:opacity .6s, filter .6s}
+.frame.dim{opacity:.55;filter:saturate(.7)}
+.frame .copy{min-width:0;display:flex;flex-direction:column;gap:34px}
+.eyebrow{font:700 26px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.frame h2{font:800 84px/1.02 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+.frame p,.frame li{font:400 36px/1.45 var(--body);margin:0;color:var(--muted)}
+.frame ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px}
+.frame li{padding-left:44px;position:relative}
+.frame li::before{content:"";position:absolute;left:0;top:.62em;width:20px;height:4px;border-radius:2px;background:var(--gold)}
+.frame strong{color:var(--ink);font-weight:700}
+.media{position:relative;min-width:0}
+.shot{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.08)}
+.inset{position:absolute;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.12)}
+.hand{font:400 46px/1.2 var(--hand);color:var(--gold)}
+.note{position:absolute;display:flex;align-items:flex-start;gap:14px;pointer-events:none}
+.note svg{flex:none;overflow:visible}
+.note path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}
+
+/* title frame */
+.frame.title{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:90px;padding:120px 130px;background:var(--navy);border-color:rgba(216,174,110,.35)}
+.frame.title .copy{gap:40px}
+.frame.title h1{font:800 168px/.92 var(--display);letter-spacing:-.035em;color:var(--ink);margin:0;text-wrap:balance}
+.frame.title .lede{font:400 46px/1.35 var(--body);color:var(--muted);max-width:24ch}
+.logo-plate{display:inline-flex;background:#fff;border-radius:24px;padding:22px 30px;align-self:flex-start}
+.logo-plate img{height:110px;width:auto;display:block}
+.start-hint{font:600 28px/1 var(--body);color:var(--peri);letter-spacing:.06em}
+.start-hint kbd{font:700 26px/1 var(--body);color:var(--night);background:var(--gold);border-radius:8px;padding:6px 14px;margin:0 6px}
+
+/* problem frame */
+.vague{font:600 54px/1.3 var(--body);color:var(--peri);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:6px}
+.smart{font:600 42px/1.45 var(--body);color:var(--ink);background:rgba(216,174,110,.08);border:2px solid rgba(216,174,110,.35);border-radius:22px;padding:34px 40px}
+.smart b{color:var(--gold);font-weight:700}
+.versus{display:flex;flex-direction:column;gap:36px}
+.versus .lbl{font:700 24px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--peri)}
+
+/* core */
+.core{position:absolute;pointer-events:none}
+.core svg{width:100%;height:100%;overflow:visible}
+.people text{font:400 100px var(--hand);fill:var(--gold)}
+.ringtext{font:700 50px var(--display);letter-spacing:.12em;fill:var(--ink)}
+.glow{animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{stroke:rgba(216,174,110,.75)}}
+.core-copy{position:absolute;text-align:center;display:flex;flex-direction:column;gap:30px;align-items:center}
+.core-copy h2{font:800 200px/1 var(--display);letter-spacing:-.025em;color:var(--ink);margin:0}
+.core-copy .eyebrow{font-size:52px}
+.core-copy p{font:400 96px/1.3 var(--body);color:var(--muted);margin:0}
+.core-copy .hand{font-size:120px}
+
+/* heart: the closing message, hidden tiny inside the centre of the circle */
+.heart{position:absolute;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:30px}
+.heart h3{font:800 46px/1.05 var(--display);color:var(--ink);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.heart p{font:400 21px/1.45 var(--body);color:var(--muted);margin:0;max-width:30ch}
+.heart .hand{font-size:26px}
+
+/* uses / never frames */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.card{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:24px;padding:36px 38px;display:flex;flex-direction:column;gap:14px}
+.card b{font:700 40px/1.2 var(--display);color:var(--ink)}
+.card span{font:400 30px/1.45 var(--body);color:var(--muted)}
+.frame.wide{grid-template-columns:minmax(0,30fr) minmax(0,70fr)}
+.never{display:flex;flex-direction:column;gap:26px}
+.never div{font:700 54px/1.15 var(--display);color:var(--ink);display:flex;align-items:center;gap:28px}
+.never div::before{content:"";width:22px;height:22px;border-radius:50%;border:5px solid var(--gold);flex:none}
+
+/* ---- HUD ---- */
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;
+  padding:0 max(18px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+  pointer-events:none;font:600 14px/1 var(--body);color:var(--peri)}
+.hud .where{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em}
+.hud .where b{color:var(--ink);font-weight:700}
+.hud button{pointer-events:auto;background:rgba(27,36,56,.85);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+  height:38px;min-width:38px;padding:0 12px;font:700 14px/1 var(--body);cursor:pointer}
+.hud button:hover{border-color:var(--gold)}
+.hud button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);transition:width .8s cubic-bezier(.6,.05,.3,1)}
+.keys{position:fixed;top:calc(16px + env(safe-area-inset-top, 0px));right:max(18px, env(safe-area-inset-right, 0px));
+  font:600 13px/1.6 var(--body);color:var(--peri);background:rgba(27,36,56,.8);border:1px solid var(--line);border-radius:10px;padding:8px 14px;
+  transition:opacity .8s;pointer-events:none}
+.keys kbd{color:var(--ink);font-weight:700}
+.keys.gone{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){ .hud .where{display:none} .keys{display:none} }
+@media (prefers-reduced-motion:reduce){ .glow{animation:none} .seg{transition:none} .bar{transition:none} }
+</style>
+
+<div id="stage" aria-roledescription="presentation">
+  <div id="world">
+    <div class="dots"></div>
+    <svg class="route" id="route" viewBox="-7000 -7000 14000 14000"></svg>
+
+    <!-- ===== the people at the centre ===== -->
+    <div class="core" id="core" data-step="core">
+      <svg viewBox="-1700 -1700 3400 3400" aria-hidden="true">
+        <defs><path id="ringPath" d="M 0,-505 a 505,505 0 1,1 -0.1,0"/></defs>
+        <circle r="1660" fill="none" stroke="rgba(156,167,194,.18)" stroke-width="5" stroke-dasharray="3 30" stroke-linecap="round"/>
+        <circle r="1160" fill="rgba(34,44,67,.55)" stroke="rgba(216,174,110,.35)" stroke-width="5" class="glow"/>
+        <g class="people">
+          <text x="0" y="-860" text-anchor="middle">the student</text>
+          <text x="770" y="-470" text-anchor="middle">family</text>
+          <text x="770" y="560" text-anchor="middle">teachers</text>
+          <text x="0" y="960" text-anchor="middle">specialists</text>
+          <text x="-770" y="560" text-anchor="middle">wellbeing</text>
+          <text x="-770" y="-470" text-anchor="middle">carers</text>
+        </g>
+        <circle r="620" fill="var(--night)" stroke="rgba(216,174,110,.55)" stroke-width="5"/>
+        <text class="ringtext"><textPath href="#ringPath" textLength="3150" lengthAdjust="spacing">THE STUDENT SUPPORT GROUP · AGREES THE GOALS · DECIDES WHAT HAPPENS ·</textPath></text>
+        <circle r="410" fill="var(--panel)" stroke="rgba(156,167,194,.25)" stroke-width="4"/>
+      </svg>
+      <div class="core-copy" style="left:-400px;right:-400px;top:120px">
+        <div class="eyebrow">At the centre</div>
+        <h2>People stay at the centre</h2>
+      </div>
+      <div class="core-copy" style="left:-400px;right:-400px;bottom:-60px;gap:24px">
+        <p>The app drafts. The Student Support Group discusses, changes and <strong style="color:var(--ink)">agrees</strong> the goals.</p>
+        <div class="hand">The A in SMART is Agreed.</div>
+      </div>
+      <div class="heart" id="heart" data-step="heart">
+        <h3>The draft is where the conversation starts</h3>
+        <p>Time saved on drafting goes back to the people in the room.</p>
+        <div class="hand">Humans decide.</div>
+      </div>
+    </div>
+
+    <!-- ===== frames on the route ===== -->
+    <section class="frame title" data-step="title" aria-label="Title">
+      <div class="copy">
+        <div class="logo-plate"><img src="img/nefln-logo.png" alt="North East Flexible Learning Network"></div>
+        <div class="eyebrow">North East Flexible Learning Network</div>
+        <h1>IEP Goal Builder</h1>
+        <p class="lede">Better first drafts of IEP goals, in minutes. People still decide.</p>
+        <div class="start-hint">Press <kbd>→</kbd> to begin</div>
+      </div>
+      <div class="media"><img class="shot" src="img/reveal.jpg" alt="The IEP Goal Builder with a literacy goal drafted beside the chat" style="transform:rotate(3deg)"></div>
+    </section>
+
+    <section class="frame" data-step="problem" aria-label="The problem">
+      <div class="copy">
+        <div class="eyebrow">Why we built it</div>
+        <h2>A good IEP takes real work</h2>
+        <ul>
+          <li>Time most teachers don't have</li>
+          <li>Goals that can't be measured at review</li>
+          <li>A high bar: the DET IEP Quality Checklist</li>
+        </ul>
+      </div>
+      <div class="versus">
+        <div class="lbl">Too often</div>
+        <div class="vague">"Jordan will improve his writing."</div>
+        <div class="lbl">What the checklist asks for</div>
+        <div class="smart"><b>Will write</b> a topic sentence for each paragraph, <b>using</b> a match-report planner, <b>in 4 of 5</b> writing tasks, <b>by the end of Term 3.</b></div>
+      </div>
+    </section>
+
+    <section class="frame" data-step="private" aria-label="Private by design">
+      <div class="copy">
+        <div class="eyebrow">01 · Sign in</div>
+        <h2>Private by design</h2>
+        <ul>
+          <li>A staff password opens the app</li>
+          <li>Pseudonyms only: names, dates of birth, VSNs and school names are blocked before anything is sent</li>
+          <li>Identifying details are added later, in Word</li>
+        </ul>
+      </div>
+      <div class="media">
+        <img class="shot" src="img/gate.jpg" alt="The password screen of the IEP Goal Builder">
+        <img class="inset" src="img/privacy.jpg" alt="A date of birth blocked in the chat" style="width:42%;right:-70px;bottom:-110px">
+      </div>
+    </section>
+
+    <section class="frame" data-step="form" aria-label="Start with what you know">
+      <div class="copy">
+        <div class="eyebrow">02 · Start</div>
+        <h2>Start with what you know</h2>
+        <ul>
+          <li>Year level, pathway, working levels, diagnosis and timeframe in one short form</li>
+          <li>"Not sure yet" is a fine answer</li>
+          <li>Just the form and the chat, nothing else on screen</li>
+        </ul>
+      </div>
+      <div class="media"><img class="shot" src="img/form.jpg" alt="The start form, filled in for a Year 9 student"></div>
+    </section>
+
+    <section class="frame" data-step="chat" aria-label="Then a conversation">
+      <div class="copy">
+        <div class="eyebrow">03 · Talk it through</div>
+        <h2>Then a conversation</h2>
+        <ul>
+          <li>It asks for evidence: a PAT score, a work sample, a count</li>
+          <li>It asks what the student says, in their own words</li>
+          <li>It never invents a baseline. Gaps are named, not filled</li>
+        </ul>
+      </div>
+      <div class="media">
+        <img class="shot" src="img/chat.jpg" alt="The chat asking for evidence, a strength and student voice">
+        <div class="note" style="left:-40px;bottom:-120px"><svg width="90" height="70" viewBox="0 0 90 70"><path d="M8 62 C 30 40, 52 26, 84 8 M66 6 L84 8 L78 26"/></svg><span class="hand">Student voice, asked during the interview</span></div>
+      </div>
+    </section>
+
+    <section class="frame" data-step="plan" aria-label="The plan builds itself">
+      <div class="copy">
+        <div class="eyebrow">04 · Draft</div>
+        <h2>The plan builds itself</h2>
+        <ul>
+          <li>Each area gets a long-term goal and SMART short-term goals</li>
+          <li>Written straight into the DET structure as you talk</li>
+          <li>Every box can be edited. The teacher has the final word</li>
+        </ul>
+      </div>
+      <div class="media"><img class="shot" src="img/full.jpg" alt="The full IEP Goal Builder with the chat on the left and the plan on the right"></div>
+    </section>
+
+    <section class="frame wide" data-step="goal" aria-label="One goal, one sentence">
+      <div class="copy">
+        <div class="eyebrow">Up close</div>
+        <h2>One goal, one sentence</h2>
+        <p>Action, conditions, success measure and by when. Read across, it's a goal anyone at the review can check.</p>
+        <p class="hand">Built on the student's love of AFL.</p>
+      </div>
+      <div class="media"><img class="shot" src="img/goal-card.jpg" alt="A literacy goal with its long-term goal, SMART goal and strategies"></div>
+    </section>
+
+    <section class="frame" data-step="curriculum" aria-label="Anchored to the curriculum">
+      <div class="copy">
+        <div class="eyebrow">05 · Link</div>
+        <h2>Anchored to the curriculum</h2>
+        <ul>
+          <li>English, Mathematics and Personal and Social Capability, or VCE VM and VPC outcomes</li>
+          <li>Only real codes from the bundled Victorian Curriculum can be used</li>
+          <li>An invented code blocks the build until it's fixed</li>
+        </ul>
+      </div>
+      <div class="media">
+        <img class="shot" src="img/lookup.jpg" alt="The curriculum lookup showing Level 6 English results" style="width:78%">
+        <img class="inset" src="img/invented-code.jpg" alt="An error for a curriculum code that does not exist" style="width:88%;right:-40px;bottom:40px">
+      </div>
+    </section>
+
+    <section class="frame" data-step="strategies" aria-label="Strategies built on strengths">
+      <div class="copy">
+        <div class="eyebrow">06 · Teach</div>
+        <h2>Strategies built on strengths</h2>
+        <ul>
+          <li>Teach, Practise, Reinforce, and a job for another SSG member</li>
+          <li>Adjustments from our school's own menu and support tiers</li>
+          <li>Support fades step by step, toward independence</li>
+        </ul>
+      </div>
+      <div class="media">
+        <img class="shot" src="img/assess.jpg" alt="Stage 1 with strengths, entry skills, barriers and student voice" style="width:84%">
+        <img class="inset" src="img/strategies.jpg" alt="Teaching strategies for the literacy goal" style="width:96%;right:-50px;bottom:-90px">
+      </div>
+    </section>
+
+    <section class="frame" data-step="quality" aria-label="Quality checked as you go">
+      <div class="copy">
+        <div class="eyebrow">07 · Check</div>
+        <h2>Quality checked as you go</h2>
+        <ul>
+          <li>Scored live against the DET Quality Checklist Rubric, indicators 2 to 7</li>
+          <li>Plain-language checks catch vague measures and missing pieces</li>
+          <li>Indicator 1, SSG collaboration, is left to the meeting. On purpose</li>
+        </ul>
+      </div>
+      <div class="media">
+        <img class="shot" src="img/rubric.jpg" alt="The quality rubric scoring 17 out of 18">
+        <img class="inset" src="img/checks.jpg" alt="Checks passing" style="width:90%;left:30px;bottom:-80px">
+      </div>
+    </section>
+
+    <section class="frame" data-step="template" aria-label="Straight into the DET template">
+      <div class="copy">
+        <div class="eyebrow">08 · Build</div>
+        <h2>Straight into the DET template</h2>
+        <ul>
+          <li>One click fills the official three-area IEP template</li>
+          <li>Name, DOB and SSG members stay blank to complete in Word</li>
+          <li>A part-finished plan can be uploaded and picked up by a colleague</li>
+        </ul>
+      </div>
+      <div class="media" style="display:flex;gap:34px;align-items:flex-start">
+        <img class="shot" src="img/doc-p1.jpg" alt="Page 1 of the filled DET IEP template" style="width:47%;transform:rotate(-2.5deg)">
+        <img class="shot" src="img/doc-p3.jpg" alt="The literacy goal page of the filled DET IEP template" style="width:47%;transform:rotate(2deg) translateY(60px)">
+      </div>
+    </section>
+
+    <section class="frame wide" data-step="uses" aria-label="Built for how our schools work">
+      <div class="copy">
+        <div class="eyebrow">In practice</div>
+        <h2>Built for how our schools work</h2>
+        <p class="hand">Drafted before the SSG, finished in it.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Mentors and teachers</b><span>A strong first draft before the Student Support Group meets.</span></div>
+        <div class="card"><b>Handover</b><span>Upload a part-completed IEP and carry on where a colleague stopped.</span></div>
+        <div class="card"><b>Senior pathways</b><span>VCE VM and VPC students anchor to their own outcomes.</span></div>
+        <div class="card"><b>Wellbeing made observable</b><span>Never "feel more confident". Always something you can see and count.</span></div>
+      </div>
+    </section>
+
+    <section class="frame" data-step="never" aria-label="What it never replaces">
+      <div class="copy">
+        <div class="eyebrow">Our line</div>
+        <h2>What it never replaces</h2>
+        <p>It turns what you know into well-formed goals. It doesn't assess, diagnose or decide.</p>
+      </div>
+      <div class="never">
+        <div>Professional judgement</div>
+        <div>Assessment and allied health advice</div>
+        <div>The student's own voice</div>
+        <div>The SSG's agreement</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="keys" id="keys"><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>O</kbd> overview · <kbd>F</kbd> fullscreen</div>
+<div class="hud">
+  <div class="where" id="where"></div>
+  <button id="bPrev" aria-label="Previous">←</button>
+  <button id="bOverview" aria-label="Overview">Map</button>
+  <button id="bFull" aria-label="Fullscreen">⤢</button>
+  <button id="bNext" aria-label="Next">→</button>
+  <span class="count" id="count"></span>
+</div>
+<div class="bar" id="bar"></div>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+(() => {
+  const R = 4100;                      // radius of the route around the people
+  const W = 1700, H = 1060;            // standard frame
+  const toXY = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r];
+
+  // where each frame sits: angle round the circle (0 = top, clockwise), tilt, size
+  const PLACE = {
+    title:      { a: 0,   tilt: -2,  w: 2300, h: 1360 },
+    problem:    { a: 30,  tilt: 2 },
+    private:    { a: 60,  tilt: -2 },
+    form:       { a: 90,  tilt: 1.5 },
+    chat:       { a: 120, tilt: -1.5 },
+    plan:       { a: 150, tilt: 2 },
+    goal:       { a: 150, r: R + 1750, tilt: -4, w: 1900, h: 1250 },
+    curriculum: { a: 180, tilt: -2 },
+    strategies: { a: 210, tilt: 1.5 },
+    quality:    { a: 240, tilt: -1.5 },
+    template:   { a: 270, tilt: 2 },
+    uses:       { a: 300, tilt: -2, w: 1900 },
+    never:      { a: 330, tilt: 1.5 },
+  };
+  const ORDER = ['title','problem','core','private','form','chat','plan','goal','curriculum','strategies','quality','template','uses','never','heart','map'];
+  const LABEL = { title:'IEP Goal Builder', problem:'Why we built it', core:'People stay at the centre', private:'Private by design',
+    form:'Start with what you know', chat:'Then a conversation', plan:'The plan builds itself', goal:'One goal, one sentence',
+    curriculum:'Anchored to the curriculum', strategies:'Strategies built on strengths', quality:'Quality checked as you go',
+    template:'Straight into the DET template', uses:'Built for how our schools work', never:'What it never replaces',
+    heart:'Humans decide', map:'The whole journey' };
+
+  const stage = document.getElementById('stage'), world = document.getElementById('world');
+  const targets = {};
+
+  // place frames
+  document.querySelectorAll('.frame').forEach(el => {
+    const id = el.dataset.step, p = PLACE[id], w = p.w || W, h = p.h || H;
+    const [x, y] = toXY(p.a, p.r || R);
+    Object.assign(el.style, { width: w + 'px', height: h + 'px', left: (x - w / 2) + 'px', top: (y - h / 2) + 'px', transform: `rotate(${p.tilt}deg)` });
+    targets[id] = { x, y, w, h, rot: p.tilt, el };
+  });
+  // the people
+  const core = document.getElementById('core'), CS = 3400;
+  Object.assign(core.style, { width: CS + 'px', height: CS + 'px', left: -CS / 2 + 'px', top: -CS / 2 + 'px' });
+  targets.core = { x: 0, y: 40, w: 3900, h: 3640, rot: 0, el: core };   // the circle plus its caption above and below
+  const heart = document.getElementById('heart'), HW = 760, HH = 520;
+  Object.assign(heart.style, { width: HW + 'px', height: HH + 'px', left: (CS / 2 - HW / 2) + 'px', top: (CS / 2 - HH / 2) + 'px' });
+  targets.heart = { x: 0, y: 0, w: 900, h: 600, rot: 0, el: heart };
+  // overview
+  const all = Object.values(targets).filter(t => t.el.classList.contains('frame'));
+  const minX = Math.min(...all.map(t => t.x - t.w / 2)), maxX = Math.max(...all.map(t => t.x + t.w / 2));
+  const minY = Math.min(...all.map(t => t.y - t.h / 2)), maxY = Math.max(...all.map(t => t.y + t.h / 2));
+  targets.map = { x: (minX + maxX) / 2, y: (minY + maxY) / 2, w: maxX - minX, h: maxY - minY, rot: 0 };
+
+  // ---- the route ----
+  const svg = document.getElementById('route'), NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  mk('circle', { cx: 0, cy: 0, r: R, class: 'track' });
+  Object.keys(PLACE).forEach(id => { if (id === 'goal') return; const [x, y] = toXY(PLACE[id].a, R); const [ex, ey] = toXY(PLACE[id].a, 1720); mk('line', { x1: ex, y1: ey, x2: x, y2: y, class: 'spoke' }); });
+  const edge = (id) => toXY(PLACE[id].a, 1700);
+  const pt = (id) => [targets[id].x, targets[id].y];
+  const arc = (a, b) => { const [x1, y1] = pt(a), [x2, y2] = pt(b); return `M${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2}`; };
+  const line = (p, q) => `M${p[0]},${p[1]} L${q[0]},${q[1]}`;
+  const curve = (p, q, bend) => { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1]; return `M${p[0]},${p[1]} Q${mx - dy * bend},${my + dx * bend} ${q[0]},${q[1]}`; };
+  // one segment per move: segment i is drawn when you arrive at ORDER[i+1]
+  const SEG = [
+    arc('title', 'problem'),
+    line(pt('problem'), edge('problem')),
+    line(edge('private'), pt('private')),
+    arc('private', 'form'), arc('form', 'chat'), arc('chat', 'plan'),
+    curve(pt('plan'), pt('goal'), .18), curve(pt('goal'), pt('curriculum'), .18),
+    arc('curriculum', 'strategies'), arc('strategies', 'quality'), arc('quality', 'template'), arc('template', 'uses'), arc('uses', 'never'),
+    line(pt('never'), [0, 0]),
+  ];
+  const segs = SEG.map(d => { const s = mk('path', { d, class: 'seg' }); const L = s.getTotalLength(); s.style.strokeDasharray = L; s.style.strokeDashoffset = L; s.dataset.len = L; return s; });
+
+  // ---- camera ----
+  let cam = { x: 0, y: 0, s: 1, rot: 0 }, anim = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fit = (t) => {
+    const vw = stage.clientWidth, vh = stage.clientHeight;
+    const pad = t === targets.map ? 1.04 : 1.10;
+    return { x: t.x, y: t.y, s: Math.min(vw / (t.w * pad), vh / (t.h * pad)), rot: t.rot };
+  };
+  const apply = (c) => {
+    const vw = stage.clientWidth, vh = stage.clientHeight;
+    world.style.transform = `translate(${vw / 2}px,${vh / 2}px) scale(${c.s}) rotate(${-c.rot}deg) translate(${-c.x}px,${-c.y}px)`;
+  };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function fly(to) {
+    if (anim) cancelAnimationFrame(anim.raf);
+    const from = { ...cam };
+    if (reduce) { cam = to; apply(cam); return; }
+    const vw = stage.clientWidth;
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    const seen = vw / Math.min(from.s, to.s);                 // world width visible at the closer zoom
+    const dip = Math.min(1.4, Math.log(1 + dist / seen) * 0.85); // Prezi-style pull back on long moves
+    const dur = Math.min(2300, 1100 + dist * 0.12 + Math.abs(Math.log(to.s / from.s)) * 280);
+    const l0 = Math.log(from.s), l1 = Math.log(to.s);
+    const t0 = performance.now();
+    world.classList.add('moving');
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = ease(k);
+      cam = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e,
+              s: Math.exp(l0 + (l1 - l0) * e - dip * Math.sin(Math.PI * e)), rot: from.rot + (to.rot - from.rot) * e };
+      apply(cam);
+      if (k < 1) anim.raf = requestAnimationFrame(step);
+      else { anim = null; world.classList.remove('moving'); }
+    };
+    anim = { raf: requestAnimationFrame(step) };
+  }
+
+  // ---- steps ----
+  let i = 0, overview = false;
+  const where = document.getElementById('where'), count = document.getElementById('count'), bar = document.getElementById('bar'), live = document.getElementById('live');
+  function show(n) {
+    i = Math.max(0, Math.min(ORDER.length - 1, n));
+    overview = ORDER[i] === 'map';
+    const id = ORDER[i];
+    fly(fit(targets[id]));
+    segs.forEach((s, k) => { s.style.strokeDashoffset = k < i ? 0 : s.dataset.len; });
+    document.querySelectorAll('.frame').forEach(f => f.classList.toggle('dim', !overview && f.dataset.step !== id));
+    where.innerHTML = `<b>IEP Goal Builder</b> · ${LABEL[id]}`;
+    count.textContent = `${i + 1} / ${ORDER.length}`;
+    bar.style.width = (i / (ORDER.length - 1) * 100) + '%';
+    live.textContent = LABEL[id];
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  const next = () => show(i + 1), prev = () => show(i - 1);
+  let saved = 0;
+  function toggleOverview() {
+    if (ORDER[i] === 'map') { show(saved); return; }
+    saved = i; overview = true;
+    fly(fit(targets.map));
+    document.querySelectorAll('.frame').forEach(f => f.classList.remove('dim'));
+    where.innerHTML = '<b>IEP Goal Builder</b> · Overview: click any stop';
+  }
+  function fullscreen() {
+    const d = document;
+    if (!d.fullscreenElement) d.documentElement.requestFullscreen?.().catch(() => {});
+    else d.exitFullscreen?.().catch(() => {});
+  }
+  const keys = document.getElementById('keys');
+  const hideKeys = () => setTimeout(() => keys.classList.add('gone'), 2500);
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); overview && ORDER[i] !== 'map' ? show(saved) : next(); hideKeys(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(ORDER.length - 1);
+    else if (k === 'o' || k === 'O' || k === 'Escape') { if (k !== 'Escape' || overview) toggleOverview(); }
+    else if (k === 'f' || k === 'F') fullscreen();
+  });
+  stage.addEventListener('click', (e) => {
+    const f = e.target.closest('[data-step]');
+    if (overview && f) { show(ORDER.indexOf(f.dataset.step)); return; }
+    if (overview) { show(saved); return; }
+    next(); hideKeys();
+  });
+  document.getElementById('bNext').onclick = (e) => { e.stopPropagation(); next(); };
+  document.getElementById('bPrev').onclick = (e) => { e.stopPropagation(); prev(); };
+  document.getElementById('bOverview').onclick = (e) => { e.stopPropagation(); toggleOverview(); };
+  document.getElementById('bFull').onclick = (e) => { e.stopPropagation(); fullscreen(); };
+  addEventListener('resize', () => { if (!anim) { cam = fit(targets[overview && ORDER[i] !== 'map' ? 'map' : ORDER[i]]); apply(cam); } });
+
+  // start: on the title (or the stop named in the link), no flight
+  const start = Math.max(0, ORDER.indexOf((location.hash || '').slice(1)));
+  cam = fit(targets[ORDER[start]]); apply(cam); show(start);
+})();
+</script>
+
+</body>
+</html>
