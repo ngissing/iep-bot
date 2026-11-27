@@ -111,7 +111,7 @@ svg.route{position:absolute;left:-7000px;top:-7000px;width:14000px;height:14000p
 .hud button:hover{border-color:var(--gold)}
 .hud button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .count{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
-.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);transition:width .8s cubic-bezier(.6,.05,.3,1)}
+.bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);transition:transform .8s cubic-bezier(.6,.05,.3,1)}
 .keys{position:fixed;top:calc(16px + env(safe-area-inset-top, 0px));right:max(18px, env(safe-area-inset-right, 0px));
   font:600 13px/1.6 var(--body);color:var(--peri);background:rgba(27,36,56,.8);border:1px solid var(--line);border-radius:10px;padding:8px 14px;
   transition:opacity .8s;pointer-events:none}
@@ -486,7 +486,7 @@ svg.route{position:absolute;left:-7000px;top:-7000px;width:14000px;height:14000p
     document.querySelectorAll('.frame').forEach(f => f.classList.toggle('dim', !overview && f.dataset.step !== id));
     where.innerHTML = `<b>IEP Goal Builder</b> · ${LABEL[id]}`;
     count.textContent = `${i + 1} / ${ORDER.length}`;
-    bar.style.width = (i / (ORDER.length - 1) * 100) + '%';
+    bar.style.transform = `scaleX(${i / (ORDER.length - 1)})`;
     live.textContent = LABEL[id];
     try { history.replaceState(null, '', '#' + id); } catch (e) {}
   }
