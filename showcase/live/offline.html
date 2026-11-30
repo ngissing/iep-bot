@@ -9,7 +9,7 @@
 <title>IEP Goal Builder Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Open+Sans:wght@400;600;700&family=Kaushan+Script&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: a 1920x1080 stage, scaled to the screen. Four scenes: Act 1 (one sentence becomes a
    goal), Act 2 (the real app plays itself), Act 3 (the room builds a student, AI drafts live),
@@ -18,9 +18,9 @@
   --night:#0f1626;  --navy:#222C43;  --panel:#1b2438;  --line:rgba(156,167,194,.22);
   --ink:#f3f5fa;    --muted:#b9c2d8; --peri:#9CA7C2;   --gold:#D8AE6E;
   --red:#E0605E;    --green:#7BC8A4;
-  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
-  --body:'Open Sans',Arial,sans-serif;
-  --hand:'Kaushan Script','Segoe Script',cursive;
+  --display:'Atkinson Hyperlegible',Verdana,'Segoe UI',sans-serif;
+  --body:'Atkinson Hyperlegible',Verdana,'Segoe UI',sans-serif;
+  --hand:'Atkinson Hyperlegible',Verdana,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',Consolas,monospace;
   color-scheme:dark;
 }
@@ -37,20 +37,20 @@ body{margin:0;background:#000;color:var(--muted);font-family:var(--body);overflo
 .cap small{display:block;font:700 22px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
 .actcard{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 180px;gap:26px;background:var(--night);z-index:20}
 .actcard .num{font:700 30px/1 var(--body);letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
-.actcard h1{font:800 170px/.95 var(--display);letter-spacing:-.035em;color:var(--ink);margin:0}
+.actcard h1{font:700 170px/.95 var(--display);letter-spacing:0;color:var(--ink);margin:0}
 .actcard p{font:400 44px/1.4 var(--body);margin:0;max-width:30ch}
 
 /* ===== Act 1 ===== */
 #a1stars{position:absolute;inset:0;width:1920px;height:1080px}
-.a1-open{position:absolute;left:0;right:0;top:300px;text-align:center;font:400 40px/1 var(--body);color:var(--peri)}
-.a1-sentence{position:absolute;left:0;right:0;top:430px;text-align:center;font:800 124px/1.05 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.a1-open{position:absolute;left:0;right:0;top:170px;text-align:center;font:400 40px/1 var(--body);color:var(--peri)}
+.a1-sentence{position:absolute;left:60px;right:60px;top:430px;text-align:center;font:700 100px/1.1 var(--display);letter-spacing:0;color:var(--ink)}
 .a1-sentence .who{display:inline-block;transition:all .6s}
-.a1-sentence .who.pill{font-family:var(--mono);font-weight:700;font-size:92px;color:var(--night);background:var(--gold);border-radius:22px;padding:4px 26px;letter-spacing:0}
-.pen{position:absolute;font:400 60px/1 var(--hand);color:var(--red);transform:rotate(-4deg)}
+.a1-sentence .who.pill{font-family:var(--mono);font-weight:700;font-size:78px;color:var(--night);background:var(--gold);border-radius:22px;padding:4px 26px;letter-spacing:0}
+.pen{position:absolute;font:400 52px/1 var(--hand);color:var(--red);transform:rotate(-4deg)}
 .evi{position:absolute;display:flex;gap:28px;left:0;right:0;justify-content:center;top:680px}
 .evi div{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px 32px;font:600 34px/1.25 var(--body);color:var(--ink);max-width:460px}
 .evi div b{display:block;font:700 20px/1 var(--body);letter-spacing:.16em;color:var(--peri);text-transform:uppercase;margin-bottom:12px}
-.voice{position:absolute;left:0;right:0;top:220px;text-align:center;font:400 66px/1.2 var(--hand);color:var(--gold)}
+.voice{position:absolute;left:80px;right:80px;top:200px;text-align:center;font:400 56px/1.25 var(--hand);color:var(--gold)}
 .voice span{display:block;font:700 20px/1 var(--body);letter-spacing:.18em;color:var(--peri);text-transform:uppercase;margin-top:18px}
 .codecard{position:absolute;left:460px;right:460px;top:300px;background:var(--panel);border:2px solid var(--gold);border-radius:28px;padding:44px 52px;text-align:left}
 .codecard .c{font:700 64px/1 var(--mono);color:var(--gold)}
@@ -63,7 +63,7 @@ body{margin:0;background:#000;color:var(--muted);font-family:var(--body);overflo
 .part{position:relative;opacity:0;transform:translateY(40px);transition:opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1)}
 .on .part{opacity:1;transform:none}
 .on .part:nth-child(2){transition-delay:.7s}.on .part:nth-child(3){transition-delay:1.4s}.on .part:nth-child(4){transition-delay:2.1s}
-.part .t{font:700 58px/1.18 var(--display);color:var(--ink);letter-spacing:-.015em}
+.part .t{font:700 52px/1.2 var(--display);color:var(--ink);letter-spacing:0}
 .part .l{display:block;font:700 20px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;margin-top:14px;padding-top:12px;border-top:5px solid}
 .p-a .l{color:var(--gold);border-color:var(--gold)} .p-c .l{color:var(--peri);border-color:var(--peri)}
 .p-m .l{color:var(--green);border-color:var(--green)} .p-w .l{color:var(--red);border-color:var(--red)}
@@ -75,23 +75,22 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .meter .bar3{display:flex;gap:6px}
 .meter .bar3 i{flex:1;height:12px;border-radius:6px;background:rgba(156,167,194,.2);transition:background .5s}
 .meters.on .bar3 i.f{background:var(--green)} .meters.on .bar3 i.g{background:var(--gold)}
-.meters .total{position:absolute;right:0;top:-70px;font:800 48px/1 var(--display);color:var(--ink)}
-.stamp{position:absolute;right:140px;top:560px;font:800 74px/1 var(--display);letter-spacing:.06em;color:var(--red);border:8px solid var(--red);border-radius:18px;padding:14px 30px;
+.meters .total{position:absolute;right:0;top:-70px;font:700 48px/1 var(--display);color:var(--ink)}
+.stamp{position:absolute;right:140px;top:560px;font:700 74px/1 var(--display);letter-spacing:.06em;color:var(--red);border:8px solid var(--red);border-radius:18px;padding:14px 30px;
   transform:rotate(-9deg) scale(2.4);opacity:0;transition:transform .3s cubic-bezier(.16,1,.3,1), opacity .15s, color .6s, border-color .6s}
 .stamp.in{transform:rotate(-9deg) scale(1);opacity:1}
 .stamp.agreed{color:var(--gold);border-color:var(--gold)}
 .ring{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
-.ring text{font:400 54px var(--hand);fill:var(--gold)}
+.ring text{font:400 46px var(--hand);fill:var(--gold)}
 .ring .tick{fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s}
 .ring.on .tick{stroke-dashoffset:0}
 
 /* ===== Act 2 ===== */
 .appcam{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
 .appcam iframe{width:1440px;height:900px;border:0;display:block;background:#fff;pointer-events:none;border-radius:6px}
-.capbar{position:absolute;left:60px;bottom:56px;max-width:1150px;background:rgba(15,22,38,.92);border:2px solid var(--line);border-radius:24px;padding:26px 34px;z-index:5;
-  box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.capbar small{display:block;font:700 20px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.capbar div{font:600 38px/1.3 var(--body);color:var(--ink)}
+.capbar{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--night);border-top:2px solid var(--line);padding:0 60px;z-index:5;display:flex;align-items:center;gap:34px}
+.capbar small{display:block;font:700 22px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);flex:none;max-width:420px}
+.capbar div{font:400 38px/1.3 var(--body);color:var(--ink)}
 .printer{position:absolute;inset:0;z-index:6;background:rgba(15,22,38,.86);display:flex;justify-content:center;align-items:flex-end;gap:30px;padding-bottom:40px}
 .printer img{width:360px;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(900px) rotate(0deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .printer.on img{transform:translateY(-60px) rotate(var(--r))}
@@ -101,7 +100,7 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 
 /* ===== Act 3 ===== */
 .a3-head{position:absolute;left:110px;top:80px;right:110px;display:flex;justify-content:space-between;align-items:flex-end}
-.a3-head h2{font:800 76px/1 var(--display);color:var(--ink);margin:0;letter-spacing:-.025em}
+.a3-head h2{font:700 76px/1 var(--display);color:var(--ink);margin:0;letter-spacing:0}
 .a3-head p{font:400 30px/1.4 var(--body);margin:12px 0 0}
 .a3-head .hand{font:400 48px/1 var(--hand);color:var(--gold)}
 .pick{position:absolute;left:110px;right:110px;top:290px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
@@ -111,13 +110,13 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .opt:hover{border-color:var(--peri)}
 .opt.sel{background:var(--gold);color:var(--night);border-color:var(--gold);transform:scale(1.03)}
 .col.need h3{color:var(--red)}
-.a3-go{position:absolute;right:110px;bottom:80px;font:800 38px/1 var(--display);color:var(--night);background:var(--gold);border:0;border-radius:20px;padding:26px 44px;cursor:pointer}
+.a3-go{position:absolute;right:110px;bottom:80px;font:700 38px/1 var(--display);color:var(--night);background:var(--gold);border:0;border-radius:20px;padding:26px 44px;cursor:pointer}
 .a3-out{position:absolute;inset:0;padding:90px 110px}
 .a3-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:34px;max-width:1120px}
 .a3-meta span{font:700 26px/1 var(--body);color:var(--night);background:var(--peri);border-radius:999px;padding:12px 22px}
 .a3-meta span.src{background:transparent;color:var(--gold);border:2px solid var(--gold)}
-.a3-out .goal{position:relative;left:auto;right:auto;top:auto}
-.a3-out .part .t{font-size:40px}
+.a3-out .goal{position:relative;left:auto;right:auto;top:auto;transform-origin:0 0}
+.a3-out .part .t{font-size:38px}
 .a3-out .goal .ltg{font-size:26px;margin-bottom:30px}
 .a3-out .parts{gap:16px 18px}
 .a3-strat{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px;opacity:0;transition:opacity .8s 2.6s}
@@ -128,11 +127,11 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .checks .ck{display:flex;gap:16px;align-items:flex-start;font:600 28px/1.3 var(--body);color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px 22px;
   opacity:0;transform:translateX(40px);transition:all .5s}
 .checks .ck.in{opacity:1;transform:none}
-.ck i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 24px/1 var(--body);font-style:normal}
+.ck i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 24px/1 var(--body);font-style:normal}
 .ck.ok i{background:var(--green);color:var(--night)} .ck.bad i{background:var(--red);color:var(--night)} .ck.wait i{background:transparent;border:3px solid var(--gold);color:var(--gold)}
 .ck.wait{border-color:var(--gold)}
 .ck small{display:block;font:400 22px/1.35 var(--body);color:var(--muted);margin-top:4px}
-.thinking{position:absolute;left:110px;top:430px;font:800 60px/1 var(--display);color:var(--ink);display:flex;gap:30px;align-items:center}
+.thinking{position:absolute;left:110px;top:430px;font:700 60px/1 var(--display);color:var(--ink);display:flex;gap:30px;align-items:center}
 .dots3{display:flex;gap:14px}.dots3 b{width:22px;height:22px;border-radius:50%;background:var(--gold);animation:bob 1.1s infinite ease-in-out}
 .dots3 b:nth-child(2){animation-delay:.15s}.dots3 b:nth-child(3){animation-delay:.3s}
 @keyframes bob{50%{transform:translateY(-16px);opacity:.5}}
@@ -143,9 +142,9 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .trio div{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:30px;font:600 25px/1.4 var(--body);color:var(--ink);position:relative;opacity:0;transform:translateY(60px);transition:all .8s}
 .trio.on div{opacity:1;transform:none}.trio.on div:nth-child(2){transition-delay:.25s}.trio.on div:nth-child(3){transition-delay:.5s}
 .trio b{display:block;font:700 20px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.trio .dr{position:absolute;right:20px;top:-22px;font:800 26px/1 var(--display);color:var(--red);border:4px solid var(--red);border-radius:10px;padding:6px 12px;transform:rotate(-6deg);background:var(--night)}
+.trio .dr{position:absolute;right:20px;top:-22px;font:700 26px/1 var(--display);color:var(--red);border:4px solid var(--red);border-radius:10px;padding:6px 12px;transform:rotate(-6deg);background:var(--night)}
 .final{position:absolute;left:0;right:0;bottom:70px;text-align:center}
-.final h2{font:800 84px/1.02 var(--display);color:var(--ink);margin:0 0 26px;letter-spacing:-.03em}
+.final h2{font:700 84px/1.02 var(--display);color:var(--ink);margin:0 0 26px;letter-spacing:0}
 .final .hand{font:400 64px/1 var(--hand);color:var(--gold)}
 .final .logo{display:inline-flex;background:#fff;border-radius:18px;padding:14px 22px;margin-top:40px}
 .final .logo img{height:78px;display:block}
@@ -162,6 +161,8 @@ body:hover .hud,.hud:focus-within{opacity:1}
   background:rgba(10,14,24,.94);border:1px solid var(--gold);border-radius:12px;padding:14px 18px;font:400 17px/1.5 var(--body);color:var(--ink)}
 .notes b{color:var(--gold)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* the human voice: italic gold, no script face */
+.pen,.voice,.ring text,.a3-head .hand,.ask-room,.final .hand{font-style:italic;font-weight:700}
 @media (prefers-reduced-motion:reduce){ .fade,.part,.appcam,.printer img,.stamp,.trio div,.checks .ck{transition:none!important} .dots3 b{animation:none} }
 </style>
 
@@ -193,16 +194,6 @@ body:hover .hud,.hud:focus-within{opacity:1}
         <div class="part p-w"><div class="t">by the end of Term 3.</div><span class="l">By when</span></div>
       </div>
     </div>
-    <div class="chip fade hide" id="a1chip" style="left:150px;top:800px">Strength: loves AFL, explains tactics brilliantly</div>
-    <div class="meters fade hide" id="a1meters">
-      <div class="total">17/18</div>
-      <div class="meter">#2 Assessment<div class="bar3"><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
-      <div class="meter">#3 Strengths<div class="bar3"><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
-      <div class="meter">#4 Barriers<div class="bar3"><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
-      <div class="meter">#5 Goal design<div class="bar3"><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
-      <div class="meter">#6 Strategies<div class="bar3"><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
-      <div class="meter">#7 Monitoring<div class="bar3"><i class="g"></i><i class="g"></i><i></i></div></div>
-    </div>
     <div class="stamp" id="a1stamp">DRAFT</div>
     <svg class="ring fade hide" id="a1ring" viewBox="0 0 1920 1080" aria-hidden="true">
       <g><text x="200" y="790">the student</text><path class="tick" d="M150 770 l18 18 l34 -40"/></g>
@@ -217,7 +208,7 @@ body:hover .hud,.hud:focus-within{opacity:1}
   <!-- ================= ACT 2 ================= -->
   <section class="scene" id="act2" aria-label="Act 2: the app plays itself">
     <div class="appcam" id="cam"><iframe id="app" title="IEP Goal Builder, playing a fictional example" tabindex="-1"></iframe></div>
-    <div class="capbar fade hide" id="a2cap"><small id="a2capk"></small><div id="a2capt"></div></div>
+    <div class="capbar" id="a2cap"><small id="a2capk"></small><div id="a2capt"></div></div>
     <div class="printer hide fade" id="printer">
       <img src="img/doc-p1.jpg" alt="Filled DET IEP, page 1" style="--r:-6deg">
       <img src="img/doc-p2.jpg" alt="Filled DET IEP, Stage 1" style="--r:-2deg">
@@ -336,17 +327,17 @@ function drawStars(){
   if (starMode === 'cluster'){
     cx.textAlign = 'center';
     AREAS.forEach((a, k) => {
-      cx.fillStyle = '#f3f5fa'; cx.font = '800 40px "Bricolage Grotesque", sans-serif';
+      cx.fillStyle = '#f3f5fa'; cx.font = '800 40px "Atkinson Hyperlegible", Verdana, sans-serif';
       const top = CENTRES[k][1] - buildStars.spreads[k] / 2 - 30;
       cx.fillText(AREA_SHORT[k], CENTRES[k][0], top - 40);
-      cx.fillStyle = AREA_COL[k]; cx.font = '700 26px "Open Sans", sans-serif';
+      cx.fillStyle = AREA_COL[k]; cx.font = '700 26px "Atkinson Hyperlegible", Verdana, sans-serif';
       cx.fillText(buildStars.counts[k] + ' descriptions', CENTRES[k][0], top);
     });
   }
   if (focus){
     cx.textAlign = 'left'; cx.font = '700 18px "JetBrains Mono", monospace';
     for (const s of stars) if (s.row){ cx.fillStyle = s.r[0] === 'VC2E6LA03' ? '#D8AE6E' : '#9CA7C2'; cx.save(); cx.translate(s.x - 4, s.y - 22); cx.rotate(-Math.PI / 2.6); cx.fillText(s.r[0], 0, 0); cx.restore(); }
-    cx.textAlign = 'center'; cx.fillStyle = '#f3f5fa'; cx.font = '800 44px "Bricolage Grotesque", sans-serif'; cx.fillText('English · Level 6', 960, 330);
+    cx.textAlign = 'center'; cx.fillStyle = '#f3f5fa'; cx.font = '800 44px "Atkinson Hyperlegible", Verdana, sans-serif'; cx.fillText('English · Level 6', 960, 330);
   }
   starRaf = requestAnimationFrame(drawStars);
 }
@@ -357,51 +348,48 @@ function setStars(mode){
 }
 
 const A1 = [
-  { cap: null, note: 'Cold open. Let the room read it. "Most IEP goals start life like this. We\'ve all written one."' },
-  { cap: null, note: 'Ask the room: what\'s wrong with it? Let them answer before the red pen does.' },
-  { cap: ['Privacy', 'Pseudonyms only. Names, dates of birth and VSNs are blocked before anything is sent.'], note: 'First thing the app does: no real names. The student becomes [Student].' },
-  { cap: ['Evidence', 'It asks for evidence. It never invents a baseline.'], note: 'The app refuses to draft on "struggles with writing". It asks for a score, a work sample, an observation.' },
-  { cap: ['Student voice', 'Asked during the interview, not bolted on at the end.'], note: 'The student\'s own words go straight into the plan.' },
-  { cap: ['The curriculum', 'Every content description the app may use: English, Maths, Personal and Social Capability, Health.'], note: 'Each dot is a real Victorian Curriculum content description bundled in the app.' },
-  { cap: ['The curriculum', 'Sorted by learning area.'], note: 'The app only works with what\'s in this bank. Nothing invented.' },
-  { cap: ['One real code', 'Chosen at the student\'s working level, not their year level.'], note: 'Year 9 student, working at Level 6. The goal comes from Level 6. The code card appears after a moment.' },
-  { cap: ['SMART', 'Four parts, one sentence anyone can check at review.'], note: 'Action, conditions, success measure, by when. Watch it assemble.' },
-  { cap: ['Strengths', 'Strategies are built on what the student is good at.'], note: 'AFL fan? The planner is a match report.' },
-  { cap: ['Quality', 'Scored live against the DET IEP Quality Checklist Rubric.'], note: 'Indicators 2 to 7. The one missing point is real: the numeracy review names no evidence source yet.' },
-  { cap: null, note: 'Pause. "But it\'s still a draft."' },
-  { cap: ['People', 'Only the Student Support Group can agree it.'], note: 'The A in SMART is Agreed. Then: "Let\'s watch the app do it for real."' },
+  { cap: null, note: "Let the room read it. Most IEP goals start life like this. Ask: what's missing? The red pen answers." },
+  { cap: ["Evidence and voice", "It asks for evidence and the student's own words. It never invents them."], note: "No real names: the student becomes [Student]. Then a score, a work sample, an observation, and what the student says." },
+  { cap: ["The curriculum", "Every Victorian Curriculum content description the app can link to."], note: "Each dot is a real content description bundled in the app. They sort into learning areas." },
+  { cap: ["One real code", "The long-term goal links to a real content description at the student's working level."], note: "Year 9, working at Level 6: the goal comes from Level 6 English. Codes outside the bank are blocked." },
+  { cap: ["SMART", "Four parts, one sentence anyone can check at review, built on the student's strengths."], note: "Action, conditions, success measure, by when. The AFL interest becomes the planner." },
+  { cap: ["People decide", "It's a draft until the Student Support Group agrees it."], note: "The A in SMART is Agreed. Then: let's watch the real app do it." },
 ];
-let codeTimer = null;
+let a1timers = [];
+const later = (ms, fn) => a1timers.push(setTimeout(fn, ms));
 function a1(k){
+  a1timers.forEach(clearTimeout); a1timers = [];
   const on = (id, v) => show($(id), v);
   on('a1card', k < 0);
   if (k >= 0 && !stars.length && BANK.length) buildStars();
   on('a1open', k === 0);
-  on('a1sent', k >= 0 && k <= 4);
-  $('a1sent').style.opacity = k === 1 ? '.55' : (k >= 3 && k <= 4 ? '.4' : '');
-  $('a1sent').style.transform = k >= 3 && k <= 4 ? 'translateY(-40px) scale(.78)' : '';
-  ['pen1', 'pen2', 'pen3', 'pen4'].forEach((p, i) => { on(p, k === 1); $(p).style.transitionDelay = k === 1 ? (i * .45) + 's' : '0s'; });
-  const who = $('a1who'); if (k >= 2){ who.textContent = '[Student]'; who.classList.add('pill'); } else { who.textContent = 'Jordan'; who.classList.remove('pill'); }
-  on('a1evi', k === 3 || k === 4);
-  on('a1voice', k === 4);
-  setStars(k === 5 ? 'swirl' : k === 6 ? 'cluster' : k === 7 ? 'focus' : 'off');
-  clearTimeout(codeTimer); on('a1code', false);
-  if (k === 7){
+  on('a1sent', k === 0 || k === 1);
+  $('a1sent').style.opacity = k === 1 ? '.45' : '';
+  $('a1sent').style.transform = k === 1 ? 'translateY(-40px) scale(.8)' : '';
+  ['pen1', 'pen2', 'pen3', 'pen4'].forEach((p, i) => { on(p, false); if (k === 0) later(1400 + i * 450, () => on(p, true)); });
+  const who = $('a1who'); if (k >= 1){ who.textContent = '[Student]'; who.classList.add('pill'); } else { who.textContent = 'Jordan'; who.classList.remove('pill'); }
+  on('a1evi', k === 1); on('a1voice', k === 1);
+  on('a1code', false);
+  if (k === 2){ setStars('swirl'); later(1800, () => setStars('cluster')); }
+  else if (k === 3){
+    setStars('focus');
     const row = BANK.find(r => r[0] === 'VC2E6LA03');
     if (row) $('a1d').textContent = row[4].charAt(0).toUpperCase() + row[4].slice(1) + '.';
-    codeTimer = setTimeout(() => { setStars('off'); on('a1code', true); }, 3200);
+    later(3000, () => { setStars('off'); on('a1code', true); });
+  } else setStars('off');
+  on('a1goal', k >= 4);
+  $('a1goal').classList.toggle('on', k >= 4);
+  $('a1goal').classList.toggle('tight', k >= 5);
+  $('a1str').style.boxShadow = '';
+  if (k === 4) later(3000, () => { $('a1str').style.boxShadow = 'inset 0 -36px 0 rgba(216,174,110,.28)'; });
+  if (k >= 5) $('a1str').style.boxShadow = 'inset 0 -36px 0 rgba(216,174,110,.28)';
+  const st = $('a1stamp'); st.classList.remove('in', 'agreed'); st.textContent = 'DRAFT';
+  on('a1ring', false); $('a1ring').classList.remove('on');
+  if (k === 5){
+    later(200, () => st.classList.add('in'));
+    later(1600, () => { on('a1ring', true); $('a1ring').classList.add('on'); });
+    later(2800, () => { st.classList.add('agreed'); st.textContent = 'AGREED AT SSG'; });
   }
-  on('a1goal', k >= 8);
-  $('a1goal').classList.toggle('on', k >= 8);
-  $('a1goal').classList.toggle('tight', k >= 10);
-  $('a1str').style.boxShadow = k >= 9 ? 'inset 0 -36px 0 rgba(216,174,110,.28)' : '';
-  on('a1chip', k === 9);
-  on('a1meters', k === 10);
-  $('a1meters').classList.toggle('on', k === 10);
-  $('a1stamp').classList.toggle('in', k >= 11);
-  $('a1stamp').classList.toggle('agreed', k >= 12);
-  $('a1stamp').textContent = k >= 12 ? 'AGREED AT SSG' : 'DRAFT';
-  on('a1ring', k >= 12); $('a1ring').classList.toggle('on', k >= 12);
   const c = k >= 0 ? A1[k].cap : null;
   on('a1cap', !!c); if (c){ $('a1capk').textContent = c[0]; $('a1capt').textContent = c[1]; }
 }
@@ -429,16 +417,16 @@ function loadApp(){
   });
   return appLoaded;
 }
-const S0 = 1.2;
+const VIEW_H = 930, S0 = VIEW_H / 900;   // the app fills the top 930px; captions sit in the strip below
 function camTo(r, pad = 1.18, maxS = 2.5){
   if (!r){ cam.style.transform = `translate(${(1920 - 1440 * S0) / 2}px,0px) scale(${S0})`; return; }
-  const s = Math.max(S0, Math.min(maxS, 1920 / (r.w * pad), 1080 / (r.h * pad)));
-  let tx = 960 - (r.x + r.w / 2) * s, ty = 540 - (r.y + r.h / 2) * s;
-  tx = Math.min(0, Math.max(1920 - 1440 * s, tx)); ty = Math.min(0, Math.max(1080 - 900 * s, ty));
+  const s = Math.max(S0, Math.min(maxS, 1920 / (r.w * pad), VIEW_H / (r.h * pad)));
+  let tx = 960 - (r.x + r.w / 2) * s, ty = VIEW_H / 2 - (r.y + r.h / 2) * s;
+  tx = Math.min(0, Math.max(1920 - 1440 * s, tx)); ty = Math.min(0, Math.max(VIEW_H - 900 * s, ty));
   cam.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
 }
 const zoom = (sel, pad, maxS) => camTo(L.rect(sel), pad, maxS);
-function cap2(k, t){ show($('a2cap'), !!t); if (t){ $('a2capk').textContent = k; $('a2capt').textContent = t; } }
+function cap2(k, t){ $('a2capk').textContent = k || 'IEP Goal Builder'; $('a2capt').textContent = t || 'Live, with a made-up student.'; }
 const A2 = [
   { note: 'Act 2 title. "Now the real thing. This is the actual app, running live, with a made-up Year 9 student."', run: async () => {} },
   { note: 'The app opens on a password screen. Staff only.', run: async () => { show($('a2card'), false); camTo(null); cap2('Sign in', 'Staff password first. No student data is stored.'); } },
@@ -513,7 +501,7 @@ function prepared(c, codes){
     'Getting started on writing': ['plan and write structured paragraphs that open with a clear topic sentence', 'will write a topic sentence that states the main idea of each paragraph', `using a ${thing} paragraph planner`, 'in 4 of 5 extended writing tasks', `Model topic sentences using ${thing} examples; speech-to-text for first drafts.`],
     'Reading longer texts': ['identify and summarise the main ideas across longer texts', 'will write a one-sentence summary of each section of a longer text', `using texts about ${it} and a section-by-section organiser`, 'in 4 of 5 reading tasks, checked against a model summary', `Choose high-interest texts about ${it}; teach chunking explicitly.`],
     'Fractions and decimals': ['compare and order fractions, explaining their reasoning with a model', 'will compare pairs of fractions with related denominators and say which is larger and why', `using fraction strips and ${it} examples, in a one-to-one check-in`, '8 of 10 pairs correct on two consecutive weekly checks', `Link fractions to ${it}; short private warm-ups three times a week.`],
-    'Staying in class when frustrated': ['recognise rising frustration and use a productive coping strategy before leaving class', 'will use an agreed break card to take a 3-minute break inside the room, then return to the task', 'during set tasks, with a card agreed with the student and the wellbeing leader', 'leaves class no more than once a week, across 4 consecutive weeks', `Teach a notice–name–choose routine, drawing on the student being a ${low.replace(/^great/, 'great')}.`],
+    'Staying in class when frustrated': ['recognise rising frustration and use a productive coping strategy before leaving class', 'will use an agreed break card to take a 3-minute break inside the room, then return to the task', 'during set tasks, with a card agreed with the student and the wellbeing leader', 'leaves class no more than once a week, across 4 consecutive weeks', `Teach a notice–name–choose routine, drawing on the student's strength (${low}).`],
     'Working in groups': ['contribute to group work by taking an agreed role and building on others\' ideas', 'will take an agreed role in a group task and contribute at least two ideas', `in ${it}-themed group projects, with a role card`, 'in 4 of 5 group tasks, recorded by the teacher', `Give roles that use the student's strength (${low}); practise in pairs first.`],
   }[c.challenge];
   return { ltg: `By the end of Term 3, the student will ${T[0]}.`, curriculum_code: code, action: T[1], conditions: T[2], success: T[3], by_when: 'by the end of Term 3', strategy: T[4], ssg: 'Family asks about one example each week; wellbeing staff check in on Mondays.' };
@@ -586,7 +574,10 @@ async function a3(k){
     if (!g){ g = prepared(choice, codes); src = 'Prepared draft (offline)'; }
     drafting = false;
     show($('a3think'), false); renderDraft(choice, g, src); show($('a3out'), true);
-    $('a3goal').classList.remove('on'); await wait(80); $('a3goal').classList.add('on');
+    const gl = $('a3goal'); gl.style.transform = ''; gl.classList.remove('on');
+    const room = 1080 - 150 - gl.offsetTop;   // leave space for the question to the room
+    if (gl.offsetHeight > room) gl.style.transform = `scale(${room / gl.offsetHeight})`;
+    await wait(80); gl.classList.add('on');
     [...$('a3checks').children].forEach((d, i) => setTimeout(() => d.classList.add('in'), 2900 + i * 450));
     return;
   }
@@ -602,7 +593,7 @@ function closeScene(k){ $('trio').classList.toggle('on', k >= 0); show($('final'
    Running order, notes, controls
    ===================================================================== */
 const SCENES = [
-  { id: 'act1', name: 'Act 1 · One sentence', beats: A1.length + 1, go: k => a1(k - 1), notes: ['Act 1 title. "Three acts, about fifteen minutes. First: one sentence."', ...A1.map(b => b.note)] },
+  { id: 'act1', name: 'Act 1 · One sentence', beats: A1.length + 1, go: k => a1(k - 1), notes: ['Act 1 title. Three acts, about fifteen minutes. First: one sentence.', ...A1.map(b => b.note)] },
   { id: 'act2', name: 'Act 2 · The app, live', beats: A2.length, go: a2, notes: A2.map(b => b.note), forwardOnly: true },
   { id: 'act3', name: 'Act 3 · Your turn', beats: 4, go: a3, notes: [
       'Act 3 title. "Your turn. Let\'s invent a student. Nobody real."',

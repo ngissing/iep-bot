@@ -16,6 +16,7 @@ const GREETING = '**Start here — type in the box below.**\n\nThis builds a ful
 function reset(){
   plan = blankPlan();
   planRevealed = false;
+  resent.clear();
   history = [];
   phase = 0;
   if (lastURL){ URL.revokeObjectURL(lastURL); lastURL = null; }

@@ -2,11 +2,14 @@
    Part of the IEP Goal Builder. Plain script (not a module): loaded in order by
    index.html, sharing top-level names with the other files. */
 
-async function ask(text){
+/* Areas already re-requested once in this plan (see the check at the end of ask()). */
+const resent = new Set();
+
+async function ask(text, internal = false){
   if (!accessKey){ pendingSend = text; showGate(); return; }
   const bad = guard(text);
   if (bad){ say(bad,'sys'); return; }
-  say(text,'you');
+  if (!internal) say(text,'you');
   removeStartForm();   // typing in the chat instead of using the form is fine too
   const rb = $('resume'); if (rb) rb.style.display = 'none';
   history.push({role:'user',content:text});
@@ -67,6 +70,19 @@ async function ask(text){
       if ('assess' in p) plan.assess = p.assess;
       if (p.areas) AREAS.forEach(a=>{ if (p.areas[a]) Object.assign(plan.areas[a], p.areas[a]); });
       render();
+    }
+    updateLayout();
+    /* The interview has moved past an area that never reached the plan: the AI said it was
+       done but left that area out of its patch (forgot it, or the reply was cut off). Ask for
+       it again once, automatically, so the teacher isn't left with an empty area. */
+    const missed = AREAS.find((a, i) => phase >= i + 2 && !plan.areas[a].ltg && !plan.areas[a].goals.length && !resent.has(a));
+    if (missed && !internal){
+      resent.add(missed);
+      t.remove(); $('send').disabled = false;
+      const name = AREA_LABEL[missed].replace(' Goal','');
+      say(`The ${name.toLowerCase()} goals didn't reach the plan. Asking for them again…`, 'note');
+      await ask(`APP CHECK: the ${missed} area is still empty in CURRENT PLAN STATE — your last reply moved on without patching it. Resend the ${missed} patch now (long-term goal, short-term goals, strategies, evaluate) using the option the teacher chose and everything already agreed. Patch ONLY ${missed}. Keep "reply" to one short line, then carry on where you were.`, true);
+      return;
     }
   }catch(e){
     t.remove();
