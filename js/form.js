@@ -65,7 +65,8 @@ function render(){
    reset() sets planRevealed back to false. */
 let planRevealed = false;
 function updateLayout(){
-  if (!planRevealed && AREAS.some(a=>plan.areas[a].ltg || plan.areas[a].goals.length)){
+  // reveal once goal content arrives, or once the interview reaches numeracy, whichever is first
+  if (!planRevealed && (phase >= 2 || AREAS.some(a=>plan.areas[a].ltg || plan.areas[a].goals.length))){
     planRevealed = true;
     if (document.body.classList.contains('intro'))
       say('Your plan is now showing on the right. It fills in as we go, and you can edit any box there directly.','note');
