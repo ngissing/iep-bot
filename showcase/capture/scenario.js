@@ -19,8 +19,8 @@ Dyslexia (stated by teacher) — functional impact to be described in the litera
 Passionate about AFL; explains match tactics clearly and with detail when talking. Confident calculator user. Works well with the wellbeing leader.
 
 ENTRY-LEVEL SKILLS (by area)
-Literacy (Level 6): PAT Reading scale score 118. Writes 3–4 sentence paragraphs; no topic sentence, so ideas drift from the point.
-Numeracy (Level 5): PAT Maths scale score 105. Compares unit fractions with the same denominator; guesses when denominators are related (e.g. 1/3 vs 2/6).
+Literacy (Level 6): PAT Reading scale score 127. Writes 3–4 sentence paragraphs; no topic sentence, so ideas drift from the point.
+Numeracy (Level 5): PAT Maths scale score 124. Compares unit fractions with the same denominator; guesses when denominators are related (e.g. 1/3 vs 2/6).
 Wellbeing (Levels 7–8 P&SC): leaves class about 3 times a week when frustrated, mostly during writing tasks. Rarely asks for help in class.
 
 CHALLENGES AND BARRIERS
@@ -103,8 +103,8 @@ It stays a draft until the SSG agrees it — the student and their family should
   ];
 
   const teacher = [
-    `No cohort. PAT Reading scale score 118. Writes 3–4 sentence paragraphs but no topic sentence, so ideas drift. Loves AFL and explains match tactics brilliantly out loud. Says "I know what I want to say, I just can't get it down."`,
-    `PAT Maths 105. Compares unit fractions with the same denominator but guesses with related ones, like 1/3 vs 2/6. Confident with a calculator. Says "maths makes me feel dumb when everyone's faster."`,
+    `No cohort. PAT Reading scale score 127. Writes 3–4 sentence paragraphs but no topic sentence, so ideas drift. Loves AFL and explains match tactics brilliantly out loud. Says "I know what I want to say, I just can't get it down."`,
+    `PAT Maths 124. Compares unit fractions with the same denominator but guesses with related ones, like 1/3 vs 2/6. Confident with a calculator. Says "maths makes me feel dumb when everyone's faster."`,
     `Leaves class about 3 times a week when frustrated, mostly in writing. Rarely asks for help. Works really well with our wellbeing leader. Says "I just need a minute."`,
   ];
 

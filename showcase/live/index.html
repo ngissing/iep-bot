@@ -39,10 +39,10 @@ body{margin:0;background:#000;color:var(--muted);font-family:var(--body);overflo
 .a1-sentence .who{display:inline-block;transition:all .6s}
 .a1-sentence .who.pill{font-family:var(--mono);font-weight:700;font-size:78px;color:var(--night);background:var(--gold);border-radius:22px;padding:4px 26px;letter-spacing:0}
 .pen{position:absolute;font:400 52px/1 var(--hand);color:var(--red);transform:rotate(-4deg)}
-.evi{position:absolute;display:flex;gap:28px;left:0;right:0;justify-content:center;top:680px}
+.evi{position:absolute;display:flex;gap:28px;left:0;right:0;justify-content:center;top:600px}
 .evi div{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px 32px;font:600 34px/1.25 var(--body);color:var(--ink);max-width:460px}
 .evi div b{display:block;font:700 20px/1 var(--body);letter-spacing:.16em;color:var(--peri);text-transform:uppercase;margin-bottom:12px}
-.voice{position:absolute;left:80px;right:80px;top:200px;text-align:center;font:400 56px/1.25 var(--hand);color:var(--gold)}
+.voice{position:absolute;left:80px;right:80px;top:150px;text-align:center;font:400 56px/1.25 var(--hand);color:var(--gold)}
 .voice span{display:block;font:700 20px/1 var(--body);letter-spacing:.18em;color:var(--peri);text-transform:uppercase;margin-top:18px}
 .codecard{position:absolute;left:460px;right:460px;top:300px;background:var(--panel);border:2px solid var(--gold);border-radius:28px;padding:44px 52px;text-align:left}
 .codecard .c{font:700 64px/1 var(--mono);color:var(--gold)}
@@ -171,7 +171,7 @@ body:hover .hud,.hud:focus-within{opacity:1}
     <div class="pen fade hide" id="pen3" style="left:420px;top:640px;transform:rotate(3deg)">By when?</div>
     <div class="pen fade hide" id="pen4" style="left:1200px;top:650px;transform:rotate(-6deg)">With what help?</div>
     <div class="evi fade hide" id="a1evi">
-      <div><b>Assessment</b>PAT Reading scale score 118</div>
+      <div><b>Assessment</b>PAT Reading scale score 127</div>
       <div><b>Work sample</b>3–4 sentence paragraphs</div>
       <div><b>Observation</b>No topic sentence, so ideas drift</div>
     </div>
@@ -357,7 +357,7 @@ function a1(k){
   on('a1open', k === 0);
   on('a1sent', k === 0 || k === 1);
   $('a1sent').style.opacity = k === 1 ? '.45' : '';
-  $('a1sent').style.transform = k === 1 ? 'translateY(-40px) scale(.8)' : '';
+  $('a1sent').style.transform = k === 1 ? 'translateY(-80px) scale(.8)' : '';
   ['pen1', 'pen2', 'pen3', 'pen4'].forEach((p, i) => { on(p, false); if (k === 0) later(1400 + i * 450, () => on(p, true)); });
   const who = $('a1who'); if (k >= 1){ who.textContent = '[Student]'; who.classList.add('pill'); } else { who.textContent = 'Jordan'; who.classList.remove('pill'); }
   on('a1evi', k === 1); on('a1voice', k === 1);
