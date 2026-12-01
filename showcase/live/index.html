@@ -2,6 +2,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.0/dist/docx-preview.min.js"></script>
 <style>
 /* Layout: a 1920x1080 stage, scaled to the screen. Four scenes: Act 1 (one sentence becomes a
    goal), Act 2 (the real app plays itself), Act 3 (the room builds a student, AI drafts live),
@@ -90,6 +92,15 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .busy{position:absolute;right:40px;top:36px;z-index:7;font:700 18px/1 var(--body);letter-spacing:.16em;color:var(--gold);text-transform:uppercase;opacity:0;transition:opacity .3s}
 .busy.on{opacity:1}
 
+/* document viewer: the Word file the app just built, rendered live */
+.docview{position:absolute;left:0;right:0;top:0;bottom:150px;z-index:7;background:#3a4256}
+.docscroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.docscroll::-webkit-scrollbar{display:none}
+#docbox{zoom:1.32;padding:24px 0 400px}
+#docbox .docx-wrapper{background:transparent!important;padding:0!important}
+#docbox .docx-wrapper>section.docx{margin:0 auto 26px!important;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#docbox img.docimg{display:block;width:800px;margin:0 auto 26px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+
 /* ===== Act 3 ===== */
 .a3-head{position:absolute;left:110px;top:80px;right:110px;display:flex;justify-content:space-between;align-items:flex-end}
 .a3-head h2{font:700 76px/1 var(--display);color:var(--ink);margin:0;letter-spacing:0}
@@ -130,11 +141,15 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .ask-room{position:absolute;left:110px;bottom:70px;font:400 58px/1.2 var(--hand);color:var(--gold)}
 
 /* ===== Close ===== */
-.trio{position:absolute;left:110px;right:110px;top:100px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;align-items:start}
-.trio div{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:30px;font:600 25px/1.4 var(--body);color:var(--ink);position:relative;opacity:0;transform:translateY(60px);transition:all .8s}
-.trio.on div{opacity:1;transform:none}.trio.on div:nth-child(2){transition-delay:.25s}.trio.on div:nth-child(3){transition-delay:.5s}
-.trio b{display:block;font:700 20px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.trio .dr{position:absolute;right:20px;top:-22px;font:700 26px/1 var(--display);color:var(--red);border:4px solid var(--red);border-radius:10px;padding:6px 12px;transform:rotate(-6deg);background:var(--night)}
+.close-head{position:absolute;left:0;right:0;top:56px;text-align:center;font:700 26px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.trio{position:absolute;left:110px;right:110px;top:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;align-items:stretch}
+.trio > div{background:var(--panel);border:2px solid var(--line);border-top:0;border-radius:24px;padding:34px 34px 30px;position:relative;opacity:0;transform:translateY(60px);transition:all .8s;overflow:hidden}
+.trio > div::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--c)}
+.trio.on > div{opacity:1;transform:none}.trio.on > div:nth-child(2){transition-delay:.25s}.trio.on > div:nth-child(3){transition-delay:.5s}
+.trio h3{font:700 58px/1 var(--display);color:var(--ink);margin:6px 0 12px}
+.trio code{display:inline-block;font:700 22px/1 var(--mono);color:var(--c);margin-bottom:18px}
+.trio p{font:400 26px/1.45 var(--body);color:var(--muted);margin:0}
+.trio .dr{position:absolute;right:22px;top:26px;font:700 22px/1 var(--display);color:var(--red);border:3px solid var(--red);border-radius:8px;padding:5px 10px;transform:rotate(-6deg)}
 .final{position:absolute;left:0;right:0;bottom:70px;text-align:center}
 .final h2{font:700 84px/1.02 var(--display);color:var(--ink);margin:0 0 26px;letter-spacing:0}
 .final .hand{font:400 64px/1 var(--hand);color:var(--gold)}
@@ -207,6 +222,7 @@ body:hover .hud,.hud:focus-within{opacity:1}
       <img src="img/doc-p3.jpg" alt="Filled DET IEP, literacy goal" style="--r:2deg">
       <img src="img/doc-p5.jpg" alt="Filled DET IEP, numeracy goal" style="--r:6deg">
     </div>
+    <div class="docview fade hide" id="docview"><div class="docscroll" id="docscroll"><div id="docbox"></div></div></div>
     <div class="busy" id="busy">Playing…</div>
     <div class="actcard fade" id="a2card"><div class="num">Act 2</div><h1>The app, live</h1><p>The real app, building a whole IEP for a made-up student.</p></div>
   </section>
@@ -234,10 +250,11 @@ body:hover .hud,.hud:focus-within{opacity:1}
 
   <!-- ================= CLOSE ================= -->
   <section class="scene" id="close" aria-label="Close">
+    <div class="close-head">One IEP · three sections</div>
     <div class="trio" id="trio">
-      <div><span class="dr">DRAFT</span><b>Act 1 · Literacy</b><span id="t1">will write a topic sentence for each paragraph, using an AFL match-report planner, in 4 of 5 writing tasks, by the end of Term 3.</span></div>
-      <div><span class="dr">DRAFT</span><b>Act 2 · Wellbeing</b><span id="t2">will use a "need a minute" card to take a planned break inside the room, leaving class no more than once a week across 4 weeks.</span></div>
-      <div><span class="dr">DRAFT</span><b>Act 3 · Your student</b><span id="t3">The goal you built together.</span></div>
+      <div style="--c:var(--gold)"><span class="dr">DRAFT</span><h3>Literacy</h3><code>VC2E6LA03 · English</code><p>will write a topic sentence for each paragraph, using an AFL match-report planner, in 4 of 5 writing tasks, by the end of Term 3.</p></div>
+      <div style="--c:var(--peri)"><span class="dr">DRAFT</span><h3>Numeracy</h3><code>VC2M5N03 · Mathematics</code><p>will compare fractions with related denominators and explain which is larger, 8 of 10 correct on two weekly checks, by the end of Term 3.</p></div>
+      <div style="--c:var(--green)"><span class="dr">DRAFT</span><h3>Wellbeing</h3><code>VC2CP8S02 · Personal and Social</code><p>will use a "need a minute" card to take a planned break inside the room, leaving class no more than once a week for 4 weeks.</p></div>
     </div>
     <div class="final fade hide" id="final">
       <h2>Every one of these is a draft<br>until people agree it.</h2>
@@ -267,7 +284,8 @@ const show = (el, on = true) => el.classList.toggle('hide', !on);
 
 /* ---------- stage scaling ---------- */
 const stage = $('stage');
-function fitStage(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+let stageK = 1;
+function fitStage(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080); stageK = k; stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
 addEventListener('resize', fitStage); fitStage();
 // nothing may scroll the stage (scrollIntoView inside the app or on a button would otherwise shift every scene)
 ['viewport', 'stage'].forEach(id => $(id).addEventListener('scroll', e => { e.target.scrollTop = 0; e.target.scrollLeft = 0; }));
@@ -433,10 +451,48 @@ const A2 = [
   { note: 'And someone types a real name and a date of birth.', run: async () => { L.fixCode(); camTo(null); await wait(500); zoom('.ask', 1.2, 2); await L.privacy(); zoom('.log', 1.05, 1.5); cap2('Privacy guard', 'Blocked before anything leaves the browser.'); } },
   { note: 'One click: the official DET template, filled.', run: async () => { camTo(null); cap2('Into the DET template', 'One click fills the official three-area IEP.'); await L.build(); show($('printer'), true); await wait(60); $('printer').classList.add('on'); } },
 ];
+/* The document the app just built, opened live (docx-preview). Without the renderer
+   (offline), the same pages are shown as images rendered from Word. */
+let docMode = 'images';
+async function openDoc(){
+  const box = $('docbox'); box.innerHTML = '';
+  try {
+    if (!window.docx || !window.JSZip) throw new Error('renderer unavailable');
+    const src = await L.docBytes();
+    const bytes = new ArrayBuffer(src.byteLength); new Uint8Array(bytes).set(new Uint8Array(src));   // copy out of the app's frame
+    await window.docx.renderAsync(bytes, box, null, { inWrapper: true, breakPages: true, ignoreLastRenderedPageBreak: true });
+    docMode = 'live';
+  } catch (e) {
+    box.innerHTML = '';
+    for (let i = 1; i <= 7; i++){ const im = document.createElement('img'); im.className = 'docimg'; im.src = `img/doc-p${i}.jpg`; im.alt = 'Filled DET IEP, page ' + i; im.dataset.page = i; box.appendChild(im); }
+    docMode = 'images';
+  }
+}
+function docGo(key){
+  const sc = $('docscroll'), box = $('docbox');
+  let el = null;
+  if (key !== 'top'){
+    if (docMode === 'live') el = [...box.querySelectorAll('p')].find(p => p.textContent.trim().startsWith(key));
+    else el = box.querySelector(`[data-page="${{ 'Stage 1': 2, 'Literacy Goal': 3, 'Numeracy Goal': 4, 'Wellbeing Goal': 6 }[key]}"]`);
+  }
+  const top = el ? (el.getBoundingClientRect().top - sc.getBoundingClientRect().top) / stageK + sc.scrollTop - 40 : 0;
+  sc.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+const A2_DOC = [
+  { note: 'Open the actual Word file the app just built. It is rendered live from the file, not a picture.', run: async () => {
+      cap2('The real document', 'Opening the Word file the app just built…');
+      await openDoc(); $('printer').classList.remove('on'); show($('printer'), false); $('docscroll').scrollTop = 0; show($('docview'), true);
+      cap2('Page 1', 'The official DET template. Name, DOB and SSG members stay blank to complete in Word.'); } },
+  { note: "Stage 1: everything from the conversation, including the student's own words.", run: async () => { docGo('Stage 1'); cap2('Stage 1 · Assess', 'Strengths, entry skills, barriers and student voice.'); } },
+  { note: 'Section one of three: Literacy.', run: async () => { docGo('Literacy Goal'); cap2('Section 1 · Literacy', 'Long-term goal with its code, the SMART goal, strategies, and review.'); } },
+  { note: 'Section two: Numeracy, same structure.', run: async () => { docGo('Numeracy Goal'); cap2('Section 2 · Numeracy', 'Same structure, its own curriculum link.'); } },
+  { note: 'Section three: Wellbeing. One IEP, three sections, ready for the SSG.', run: async () => { docGo('Wellbeing Goal'); cap2('Section 3 · Wellbeing', 'One IEP, three sections: Literacy, Numeracy, Wellbeing. Ready for the SSG.'); } },
+];
+A2.push(...A2_DOC);
 let a2busy = false;
 async function a2(k){
   if (k === 0){
-    show($('a2card'), true); show($('printer'), false); $('printer').classList.remove('on'); cap2();
+    show($('a2card'), true); show($('printer'), false); $('printer').classList.remove('on'); show($('docview'), false); $('docbox').innerHTML = ''; cap2();
     await loadApp(); camTo(null); return;
   }
   if (!L){ try { await appLoaded; } catch (e) { return; } }
@@ -550,7 +606,6 @@ function renderDraft(c, g, src){
   };
   checks.forEach(([ok, t, s]) => addCheck(ok ? 'ok' : 'bad', ok ? '✓' : '!', t, s));
   addCheck('wait', '?', 'Agreed by the SSG', 'Not yet. Only people can tick this one.');
-  $('t3').textContent = `${g.action}, ${g.conditions}, ${g.success}, ${g.by_when}.`;
 }
 let drafting = false;
 async function a3(k){
@@ -592,7 +647,7 @@ const SCENES = [
       'Ask the room for each column: show of hands or loudest voice. Tap their picks, then press next.',
       'The AI drafts live from their picks, using the app\'s rules and the real curriculum bank. Read it out. Point at the checks, especially the last one.',
       'Ask: "What would you change?" Take one or two suggestions. That\'s exactly what the SSG does.'] },
-  { id: 'close', name: 'Close', beats: 2, go: closeScene, notes: ['Three goals, three drafts. None is finished until people agree.', 'Thank you. Questions. Offer to share the app with their school.'] },
+  { id: 'close', name: 'Close', beats: 2, go: closeScene, notes: ['One IEP, three sections: Literacy, Numeracy, Wellbeing. Each one is a draft until the SSG agrees it.', 'Thank you. Questions. Offer to share the app with their school.'] },
 ];
 const cur = { scene: 0, beat: 0 };
 const total = SCENES.reduce((n, s) => n + s.beats, 0);

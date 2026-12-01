@@ -78,6 +78,8 @@
       $('in').value = '';
       await ask(t);
     },
+    // the same .docx the Build button makes, as bytes for the show to render
+    async docBytes(){ const b = await fill(personify(plan)); return b.arrayBuffer(); },
     async build(){ $('build').classList.add('live-hl'); await wait(500); $('build').click(); await wait(1200); $('build').classList.remove('live-hl'); },
     grow,
   };
