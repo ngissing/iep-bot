@@ -10,4 +10,7 @@ docs/
 tests/
 worker/
 README.md
-showcase/
+showcase/shots/
+showcase/capture/
+showcase/presentation/
+showcase/README.md

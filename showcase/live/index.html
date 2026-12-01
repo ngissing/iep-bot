@@ -113,6 +113,10 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .opt:hover{border-color:var(--peri)}
 .opt.sel{background:var(--gold);color:var(--night);border-color:var(--gold);transform:scale(1.03)}
 .col.need h3{color:var(--red)}
+.a3-key{position:absolute;left:110px;bottom:92px;display:flex;align-items:center;gap:16px;font:400 22px/1.3 var(--body);color:var(--peri)}
+.a3-key input{width:300px;font:400 22px var(--body);color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+.a3-key input:focus{outline:none;border-color:var(--gold)}
+.a3-key .ok{color:var(--green);font-weight:700}.a3-key .bad{color:var(--red);font-weight:700}
 .a3-go{position:absolute;right:110px;bottom:80px;font:700 38px/1 var(--display);color:var(--night);background:var(--gold);border:0;border-radius:20px;padding:26px 44px;cursor:pointer}
 .a3-out{position:absolute;inset:0;padding:90px 110px}
 .a3-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:34px;max-width:1120px}
@@ -233,6 +237,10 @@ body:hover .hud,.hud:focus-within{opacity:1}
     <div id="a3pick" class="fade hide">
       <div class="a3-head"><div><h2>Build a student</h2><p>A fictional Year 9. Pick one from each column.</p></div><div class="hand">The room decides.</div></div>
       <div class="pick" id="pick"></div>
+      <div class="a3-key" id="a3key" hidden>
+        <input type="password" id="a3pw" placeholder="Mentor password" autocomplete="off" aria-label="Mentor password for a live AI draft">
+        <span id="a3keymsg">Enter the mentor password for a live AI draft. It isn't saved.</span>
+      </div>
       <button class="a3-go" id="a3go">Draft the goal →</button>
     </div>
     <div class="thinking fade hide" id="a3think"><span>Drafting</span><div class="dots3"><b></b><b></b><b></b></div></div>
@@ -556,8 +564,28 @@ function prepared(c, codes){
 }
 let sampleNS = null;
 try { (window.claude && window.claude.use ? window.claude.use('sample') : Promise.resolve(null)).then(s => { sampleNS = s; }).catch(() => {}); } catch (e) {}
+/* Outside claude.ai there is no artifact AI, so Act 3 drafts through the IEP Goal Builder's
+   own Worker (same AI, same mentor password). The password is kept in memory only. */
+const PROXY = 'https://iep-proxy.nickgissing.workers.dev';
+let proxyKey = '';
+async function checkKey(key){
+  try {
+    const r = await fetch(PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Access-Key': key }, body: '{}' });
+    return r.status === 401 || r.status === 403 ? 'bad' : 'ok';   // the Worker rejects a wrong password before reading the body
+  } catch (e) { return 'offline'; }
+}
+async function viaProxy(prompt){
+  if (!proxyKey) return null;
+  const res = await fetch(PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Access-Key': proxyKey },
+    body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 1500, system: 'You draft IEP goals. Reply with JSON only.', messages: [{ role: 'user', content: prompt }] }) });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const text = (data.content || []).filter(x => x.type === 'text').map(x => x.text).join('');
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  return a > -1 && b > a ? JSON.parse(text.slice(a, b + 1)) : null;
+}
 async function liveDraft(c, codes){
-  if (!sampleNS || !codes.length) return null;
+  if ((!sampleNS && !proxyKey) || !codes.length) return null;
   const spec = CHALLENGE[c.challenge];
   const prompt = `You draft ONE goal for a Victorian government school Individual Education Plan (IEP), for a FICTIONAL Year 9 student an audience has just invented. Follow these rules exactly.
 - "ltg": the long-term goal, ONE sentence starting "By the end of Term 3, the student will", rewritten from ONE content description in the list below as an observable student action.
@@ -571,7 +599,7 @@ Content descriptions you may use (code | level | description):
 ${codes.map(r => `${r[0]} | ${r[2]} | ${r[4]}`).join('\n')}
 Return JSON only, no prose: {"ltg":"","curriculum_code":"","action":"","conditions":"","success":"","by_when":"","strategy":"","ssg":""}`;
   const timeout = new Promise(r => setTimeout(() => r(null), 30000));
-  try { const v = await Promise.race([sampleNS.json(prompt, { modelTier: 'default', cache: false }), timeout]); return v && v.action ? v : null; }
+  try { const v = await Promise.race([sampleNS ? sampleNS.json(prompt, { modelTier: 'default', cache: false }) : viaProxy(prompt), timeout]); return v && v.action ? v : null; }
   catch (e) { return null; }
 }
 const KEY = { 'AFL footy': /afl|footy|football|match/i, 'Gaming': /gam/i, 'Music': /music|song/i, 'Cooking': /cook|recipe/i, 'Horses and farming': /horse|farm/i, 'Art and drawing': /art\b|draw|comic|sketch/i };
@@ -610,6 +638,7 @@ function renderDraft(c, g, src){
 let drafting = false;
 async function a3(k){
   show($('a3card'), k === 0);
+  $('a3key').hidden = !(k === 1 && !sampleNS && !proxyKey);
   if (k <= 1){ show($('a3pick'), k === 1); show($('a3out'), false); show($('a3think'), false); $('a3goal').classList.remove('on'); show($('a3ask'), false); return; }
   if (k === 2){
     const missing = COLS.filter(c => !choice[c.key]);
@@ -690,6 +719,15 @@ function onKey(e){
 }
 document.addEventListener('keydown', onKey);
 $('a3go').onclick = e => { e.stopPropagation(); if (cur.scene === 2 && cur.beat === 1) next(); };
+$('a3pw').addEventListener('keydown', e => e.stopPropagation());        // typing the password must not advance the show
+$('a3pw').addEventListener('change', async () => {
+  const key = $('a3pw').value.trim(), msg = $('a3keymsg');
+  if (!key) return;
+  msg.textContent = 'Checking…'; msg.className = '';
+  const r = await checkKey(key);
+  if (r === 'ok'){ proxyKey = key; $('a3pw').value = ''; msg.textContent = '✓ Live AI ready'; msg.className = 'ok'; setTimeout(() => { $('a3key').hidden = true; }, 1500); }
+  else { msg.textContent = r === 'bad' ? "That password wasn't accepted." : 'No connection. The prepared draft will be used.'; msg.className = 'bad'; }
+});
 $('bNext').onclick = next; $('bPrev').onclick = prev; $('bFull').onclick = fullscreen;
 $('bNotes').onclick = () => { $('notes').hidden = !$('notes').hidden; };
 
