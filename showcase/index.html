@@ -138,10 +138,10 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .a3-head h2{font:700 76px/1 var(--display);color:var(--ink);margin:0;letter-spacing:0}
 .a3-head p{font:400 30px/1.4 var(--body);margin:12px 0 0}
 .a3-head .hand{font:400 48px/1 var(--hand);color:var(--gold)}
-.pick{position:absolute;left:80px;right:80px;top:250px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.pick{position:absolute;left:110px;right:110px;top:290px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
 .col h3{font:700 22px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
 .col .opts{display:flex;flex-direction:column;gap:14px}
-.opt{font:600 26px/1.25 var(--body);color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px 24px;text-align:left;cursor:pointer;transition:all .2s}
+.opt{font:600 32px/1.2 var(--body);color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px 24px;text-align:left;cursor:pointer;transition:all .2s}
 .opt:hover{border-color:var(--peri)}
 .opt.sel{background:var(--gold);color:var(--night);border-color:var(--gold);transform:scale(1.03)}
 .col.need h3{color:var(--red)}
@@ -150,7 +150,7 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .a3-key input:focus{outline:none;border-color:var(--gold)}
 .a3-key .ok{color:var(--green);font-weight:700}.a3-key .bad{color:var(--red);font-weight:700}
 .a3-go{position:absolute;right:110px;bottom:80px;font:700 38px/1 var(--display);color:var(--night);background:var(--gold);border:0;border-radius:20px;padding:26px 44px;cursor:pointer}
-.a3-out{position:absolute;inset:0;padding:0}
+.a3-out{position:absolute;inset:0;padding:90px 110px}
 .a3-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:34px;max-width:1120px}
 .a3-meta span{font:700 26px/1 var(--body);color:var(--night);background:var(--peri);border-radius:999px;padding:12px 22px}
 .a3-meta span.src{background:transparent;color:var(--gold);border:2px solid var(--gold)}
@@ -175,24 +175,6 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .dots3 b:nth-child(2){animation-delay:.15s}.dots3 b:nth-child(3){animation-delay:.3s}
 @keyframes bob{50%{transform:translateY(-16px);opacity:.5}}
 .ask-room{position:absolute;left:110px;bottom:70px;font:400 58px/1.2 var(--hand);color:var(--gold)}
-
-.r-head{position:absolute;left:90px;right:90px;top:60px;display:flex;align-items:center;gap:22px}
-.r-sec{font:700 56px/1 var(--display);color:var(--ink)}
-.r-head code{font:700 24px/1 var(--mono);color:var(--gold)}
-.r-src{margin-left:auto;font:700 22px/1 var(--body);color:var(--gold);border:2px solid var(--gold);border-radius:999px;padding:10px 18px}
-.r-grid{position:absolute;left:90px;right:90px;top:150px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;transform-origin:0 0}
-.r-col{display:flex;flex-direction:column;gap:22px}
-.r-box{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px 28px;opacity:0;transform:translateY(30px);transition:opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1)}
-.on .r-box,.on .r-agree{opacity:1;transform:none}
-.r-col:nth-child(2) .r-box:nth-child(1){transition-delay:.9s}.r-col:nth-child(2) .r-box:nth-child(2){transition-delay:1.3s}.r-col:nth-child(1) .r-box:nth-child(2){transition-delay:.4s}
-.r-box > b{display:block;font:700 20px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.r-box p{font:400 28px/1.4 var(--body);color:var(--ink);margin:0}
-.r-box .parts{gap:14px 16px}.r-box .part{opacity:1;transform:none}.r-box .part .t{font:700 28px/1.3 var(--body)}.r-box .part .l{font-size:16px;margin-top:8px;padding-top:8px}
-.r-box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.r-box li{font:400 24px/1.4 var(--body);color:var(--ink)}.r-box li b{color:var(--gold)}
-.r-box small{display:block;margin-top:12px;font:400 20px/1.3 var(--body);color:var(--peri)}
-.r-agree{display:flex;gap:14px;align-items:center;font:700 24px/1.3 var(--body);color:var(--ink);border:2px solid var(--gold);border-radius:18px;padding:16px 20px;opacity:0;transition:opacity .6s 1.8s}
-.r-agree i{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-style:normal}
 
 /* ===== Close ===== */
 .close-head{position:absolute;left:0;right:0;top:56px;text-align:center;font:700 26px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -288,7 +270,7 @@ body:hover .hud,.hud:focus-within{opacity:1}
   <section class="scene" id="act3" aria-label="Act 3: your turn">
     <div class="actcard fade" id="a3card"><div class="num">Act 3</div><h1>Your turn</h1><p>Invent a student with us. Call it out. Nobody real, so be creative.</p></div>
     <div id="a3pick" class="fade hide">
-      <div class="a3-head"><div><h2>Build a student</h2><p>A fictional Year 9. Tell us what a teacher would know: one from each column.</p></div><div class="hand">The room decides.</div></div>
+      <div class="a3-head"><div><h2>Build a student</h2><p>A fictional Year 9. Pick one from each column.</p></div><div class="hand">The room decides.</div></div>
       <div class="pick" id="pick"></div>
       <div class="a3-key" id="a3key" hidden>
         <input type="password" id="a3pw" placeholder="Mentor password" autocomplete="off" aria-label="Mentor password for a live AI draft">
@@ -298,18 +280,13 @@ body:hover .hud,.hud:focus-within{opacity:1}
     </div>
     <div class="thinking fade hide" id="a3think"><span>Drafting</span><div class="dots3"><b></b><b></b><b></b></div></div>
     <div class="a3-out fade hide" id="a3out">
-      <div class="r-head"><span class="r-sec" id="rsec"></span><code id="rcode"></code><span class="r-src" id="rsrc"></span></div>
-      <div class="r-grid" id="rgrid">
-        <div class="r-col">
-          <div class="r-box"><b>Long-term goal</b><p id="rltg"></p></div>
-          <div class="r-box"><b>Short-term SMART goal</b><div class="parts" id="rparts"></div></div>
-        </div>
-        <div class="r-col">
-          <div class="r-box"><b>Adjustments and supports</b><ul id="rstrat"></ul><small id="rresp"></small></div>
-          <div class="r-box"><b>Review</b><p id="reval"></p></div>
-          <div class="r-agree"><i>?</i>Agreed by the SSG? Not yet. Only people can tick this one.</div>
-        </div>
+      <div class="a3-meta" id="a3meta"></div>
+      <div class="goal" id="a3goal" style="max-width:1120px">
+        <div class="ltg" id="a3ltg"></div>
+        <div class="parts" id="a3parts"></div>
+        <div class="a3-strat"><div><b>Strategy</b><span id="a3s1"></span></div><div><b>SSG</b><span id="a3s2"></span></div></div>
       </div>
+      <div class="checks" id="a3checks"></div>
       <div class="ask-room fade hide" id="a3ask">What would you change? That's the SSG's job.</div>
     </div>
   </section>
@@ -589,18 +566,17 @@ async function a2(k){
    ACT 3 — the room builds a student; the AI drafts live
    ===================================================================== */
 const COLS = [
-  { key: 'challenge', title: "What you've noticed", opts: ['Struggles to get started on writing', 'Loses track in longer texts', 'Guesses with fractions', 'Leaves class when frustrated', 'Finds group work hard'] },
-  { key: 'level', title: 'Where they are working', opts: ['Level 4', 'Level 5', 'Level 6', 'Level 7', 'Level 8'] },
-  { key: 'strength', title: 'A strength to build on', opts: ['Great with younger kids', "Doesn't give up", 'Hands-on problem solver', 'Funny storyteller', 'Loyal friend'] },
-  { key: 'interest', title: 'An interest', opts: ['AFL footy', 'Gaming', 'Music', 'Cooking', 'Horses and farming', 'Art and drawing'] },
-  { key: 'voice', title: 'What the student says', opts: ['“I just need a minute”', '“I know what to say, I just can’t write it down”', '“Maths makes me feel dumb”', '“I work better on my own”', '“I want to get a job with animals”'] },
+  { key: 'interest', title: 'Interest', opts: ['AFL footy', 'Gaming', 'Music', 'Cooking', 'Horses and farming', 'Art and drawing'] },
+  { key: 'strength', title: 'Strength', opts: ['Great with younger kids', "Doesn't give up", 'Hands-on problem solver', 'Funny storyteller', 'Loyal friend'] },
+  { key: 'challenge', title: 'Challenge', opts: ['Getting started on writing', 'Reading longer texts', 'Fractions and decimals', 'Staying in class when frustrated', 'Working in groups'] },
+  { key: 'level', title: 'Working level', opts: ['Level 4', 'Level 5', 'Level 6', 'Level 7', 'Level 8'] },
 ];
 const CHALLENGE = {
-  'Struggles to get started on writing':       { area: 'English', re: /writ|text|sentence|paragraph|structure/i },
-  'Loses track in longer texts':             { area: 'English', re: /read|comprehen|text|interpret/i },
-  'Guesses with fractions':           { area: 'Mathematics', re: /fraction|decimal|percent/i },
-  'Leaves class when frustrated': { area: 'Personal and Social Capability', re: /emotion|coping|help|regulat|strateg/i },
-  'Finds group work hard':                { area: 'Personal and Social Capability', re: /cooperat|collaborat|team|group|relationship|communicat/i },
+  'Getting started on writing':       { area: 'English', re: /writ|text|sentence|paragraph|structure/i },
+  'Reading longer texts':             { area: 'English', re: /read|comprehen|text|interpret/i },
+  'Fractions and decimals':           { area: 'Mathematics', re: /fraction|decimal|percent/i },
+  'Staying in class when frustrated': { area: 'Personal and Social Capability', re: /emotion|coping|help|regulat|strateg/i },
+  'Working in groups':                { area: 'Personal and Social Capability', re: /cooperat|collaborat|team|group|relationship|communicat/i },
 };
 const BAND = { 4: 'Levels 3 and 4', 5: 'Levels 5 and 6', 6: 'Levels 5 and 6', 7: 'Levels 7 and 8', 8: 'Levels 7 and 8' };
 const choice = {};
@@ -629,11 +605,11 @@ function prepared(c, codes){
   const thing = THING[c.interest], low = c.strength.toLowerCase(), it = c.interest.toLowerCase();
   const code = codes[0] ? codes[0][0] : 'code to be confirmed by teacher';
   const T = {
-    'Struggles to get started on writing': ['plan and write structured paragraphs that open with a clear topic sentence', 'will write a topic sentence that states the main idea of each paragraph', `using a ${thing} paragraph planner`, 'in 4 of 5 extended writing tasks', `Model topic sentences using ${thing} examples; speech-to-text for first drafts.`],
-    'Loses track in longer texts': ['identify and summarise the main ideas across longer texts', 'will write a one-sentence summary of each section of a longer text', `using texts about ${it} and a section-by-section organiser`, 'in 4 of 5 reading tasks, checked against a model summary', `Choose high-interest texts about ${it}; teach chunking explicitly.`],
-    'Guesses with fractions': ['compare and order fractions, explaining their reasoning with a model', 'will compare pairs of fractions with related denominators and say which is larger and why', `using fraction strips and ${it} examples, in a one-to-one check-in`, '8 of 10 pairs correct on two consecutive weekly checks', `Link fractions to ${it}; short private warm-ups three times a week.`],
-    'Leaves class when frustrated': ['recognise rising frustration and use a productive coping strategy before leaving class', 'will use an agreed break card to take a 3-minute break inside the room, then return to the task', 'during set tasks, with a card agreed with the student and the wellbeing leader', 'leaves class no more than once a week, across 4 consecutive weeks', `Teach a notice–name–choose routine, drawing on the student's strength (${low}).`],
-    'Finds group work hard': ['contribute to group work by taking an agreed role and building on others\' ideas', 'will take an agreed role in a group task and contribute at least two ideas', `in ${it}-themed group projects, with a role card`, 'in 4 of 5 group tasks, recorded by the teacher', `Give roles that use the student's strength (${low}); practise in pairs first.`],
+    'Getting started on writing': ['plan and write structured paragraphs that open with a clear topic sentence', 'will write a topic sentence that states the main idea of each paragraph', `using a ${thing} paragraph planner`, 'in 4 of 5 extended writing tasks', `Model topic sentences using ${thing} examples; speech-to-text for first drafts.`],
+    'Reading longer texts': ['identify and summarise the main ideas across longer texts', 'will write a one-sentence summary of each section of a longer text', `using texts about ${it} and a section-by-section organiser`, 'in 4 of 5 reading tasks, checked against a model summary', `Choose high-interest texts about ${it}; teach chunking explicitly.`],
+    'Fractions and decimals': ['compare and order fractions, explaining their reasoning with a model', 'will compare pairs of fractions with related denominators and say which is larger and why', `using fraction strips and ${it} examples, in a one-to-one check-in`, '8 of 10 pairs correct on two consecutive weekly checks', `Link fractions to ${it}; short private warm-ups three times a week.`],
+    'Staying in class when frustrated': ['recognise rising frustration and use a productive coping strategy before leaving class', 'will use an agreed break card to take a 3-minute break inside the room, then return to the task', 'during set tasks, with a card agreed with the student and the wellbeing leader', 'leaves class no more than once a week, across 4 consecutive weeks', `Teach a notice–name–choose routine, drawing on the student's strength (${low}).`],
+    'Working in groups': ['contribute to group work by taking an agreed role and building on others\' ideas', 'will take an agreed role in a group task and contribute at least two ideas', `in ${it}-themed group projects, with a role card`, 'in 4 of 5 group tasks, recorded by the teacher', `Give roles that use the student's strength (${low}); practise in pairs first.`],
   }[c.challenge];
   return { ltg: `By the end of Term 3, the student will ${T[0]}.`, curriculum_code: code, action: T[1], conditions: T[2], success: T[3], by_when: 'by the end of Term 3', strategy: T[4], ssg: 'Family asks about one example each week; wellbeing staff check in on Mondays.' };
 }
@@ -659,78 +635,62 @@ async function viaProxy(prompt){
   const a = text.indexOf('{'), b = text.lastIndexOf('}');
   return a > -1 && b > a ? JSON.parse(text.slice(a, b + 1)) : null;
 }
-const AREA_KEY = { 'English': 'literacy', 'Mathematics': 'numeracy', 'Personal and Social Capability': 'wellbeing' };
-const RESP = { literacy: 'English teacher; parent/carer', numeracy: 'Maths teacher; parent/carer', wellbeing: 'Wellbeing leader; classroom teachers; student' };
-function stage1(c){
-  return `STRENGTHS AND INTERESTS\nInterest: ${c.interest}. Strength: ${c.strength}.\n\nENTRY-LEVEL SKILLS (by area)\nWorking at ${c.level} in ${CHALLENGE[c.challenge].area}.\n\nCHALLENGES AND BARRIERS\n${c.challenge}, which means support is planned around it.\n\nSTUDENT VOICE — to be gathered before the SSG`;
-}
 async function liveDraft(c, codes){
   if ((!sampleNS && !proxyKey) || !codes.length) return null;
   const spec = CHALLENGE[c.challenge];
-  const prompt = `You draft ONE area of a Victorian government school Individual Education Plan (IEP), in the DET IEP template's format, for a FICTIONAL Year 9 student an audience has just invented. Follow these rules exactly.
-- "ltg": the long-term goal, ONE sentence starting "By the end of Term 3, the student will", rewritten from ONE content description below as an observable student action.
-- "curriculum_code": the code of that content description, copied EXACTLY from the list. Never invent or alter a code.
-- "goal": one short-term SMART goal in four parts: "action" (starts with "will" and an observable verb), "conditions" (where, with whom, with what support; it must visibly use the student's interest or strength), "success" (a count, rate or threshold containing a number), "by_when" ("by the end of Term 3").
-- "strategies": ONE string of four lines, each starting with its label: "TEACH: ..." (how it is explicitly taught), "PRACTISE: ..." (varied practice), "REINFORCE: ..." (how success is acknowledged), "SSG: ..." (how a family member or wellbeing staff member supports it). Use the interest and strength. Separate the lines with a newline.
-- "responsible": who carries it out, e.g. "Maths teacher; parent/carer".
-- "evaluate": when it is reviewed and what evidence is used (work samples, weekly checks, an observation tally).
-- Never deficit framing ("will stop", "will not"). Never internal states ("feel more confident"). Say "the student", never a name. Australian English. Keep it concise.
-Student: the teacher has noticed "${c.challenge}"; working at ${c.level} in ${spec.area}; strength "${c.strength}"; interest "${c.interest}"; the student says ${c.voice}. Use the student's words where they help (e.g. in the adjustments).
+  const prompt = `You draft ONE goal for a Victorian government school Individual Education Plan (IEP), for a FICTIONAL Year 9 student an audience has just invented. Follow these rules exactly.
+- "ltg": the long-term goal, ONE sentence starting "By the end of Term 3, the student will", rewritten from ONE content description in the list below as an observable student action.
+- "curriculum_code": copy the code of that content description EXACTLY from the list. Never invent or alter a code.
+- A short-term SMART goal in four parts: "action" (starts with "will" and an observable verb), "conditions" (where, with what support; it must visibly use the student's interest or strength), "success" (a count, rate or threshold containing a number), "by_when" ("by the end of Term 3").
+- Never deficit framing ("will stop", "will not"). Never internal states ("feel more confident", "be more resilient").
+- "strategy": one sentence on how to teach it, using the interest. "ssg": one sentence on how a family member or wellbeing staff member supports it.
+- Say "the student", never a name. Australian English. Keep each part short enough for a projector.
+Student: interest "${c.interest}"; strength "${c.strength}"; challenge "${c.challenge}"; working at ${c.level} in ${spec.area}.
 Content descriptions you may use (code | level | description):
 ${codes.map(r => `${r[0]} | ${r[2]} | ${r[4]}`).join('\n')}
-Return JSON only, no prose: {"ltg":"","curriculum_code":"","goal":{"action":"","conditions":"","success":"","by_when":""},"strategies":"","responsible":"","evaluate":""}`;
-  const timeout = new Promise(r => setTimeout(() => r(null), 40000));
-  try { const v = await Promise.race([sampleNS ? sampleNS.json(prompt, { modelTier: 'default', cache: false }) : viaProxy(prompt), timeout]); return v && v.goal && v.goal.action ? v : null; }
+Return JSON only, no prose: {"ltg":"","curriculum_code":"","action":"","conditions":"","success":"","by_when":"","strategy":"","ssg":""}`;
+  const timeout = new Promise(r => setTimeout(() => r(null), 30000));
+  try { const v = await Promise.race([sampleNS ? sampleNS.json(prompt, { modelTier: 'default', cache: false }) : viaProxy(prompt), timeout]); return v && v.action ? v : null; }
   catch (e) { return null; }
 }
-/* The prepared draft, in the same shape, for when no AI is available */
-function preparedDraft(c, codes){
-  const p = prepared(c, codes);
-  return { ltg: p.ltg, curriculum_code: p.curriculum_code,
-    goal: { action: p.action, conditions: p.conditions, success: p.success, by_when: p.by_when },
-    strategies: `TEACH: ${p.strategy}\nPRACTISE: Short, regular tasks three times a week, using the student's interest.\nREINFORCE: Specific praise naming the skill; the student tracks their own progress.\nSSG: ${p.ssg}`,
-    responsible: RESP[AREA_KEY[CHALLENGE[c.challenge].area]], evaluate: 'Review at week 5 and at the Term 3 SSG, using work samples and a weekly tally against the success measure.' };
-}
-/* What the app stores for an area (the same shape the app's AI patches in) */
-function toApp(g){
-  const row = BANK.find(r => r[0] === g.curriculum_code);
-  const link = row ? `${row[0]} | ${row[1]} | ${row[2]} | ${row[3]}` : String(g.curriculum_code || 'code to be confirmed by teacher');
-  return { ltg: `${String(g.ltg || '')}\nCurriculum link: ${link}`,
-    goals: [{ n: '1', action: String(g.goal.action || ''), conditions: String(g.goal.conditions || ''), success: String(g.goal.success || ''), by_when: String(g.goal.by_when || 'by the end of Term 3') }],
-    strategies: [{ goal: '1', strategies: String(g.strategies || ''), responsible: String(g.responsible || '') }],
-    evaluate: String(g.evaluate || '') };
-}
-
-let drafting = false;
-const AREA_NAME = { literacy: 'Literacy', numeracy: 'Numeracy', wellbeing: 'Wellbeing' };
-function renderStyled(c, g, src){
-  const area = AREA_KEY[CHALLENGE[c.challenge].area];
-  const row = BANK.find(r => r[0] === g.curriculum_code);
-  $('rsec').textContent = AREA_NAME[area];
-  $('rcode').textContent = row ? `${row[0]} · ${row[1]} · ${row[2]}` : String(g.curriculum_code || 'code to be confirmed');
-  $('rsrc').textContent = src;
-  $('rltg').textContent = String(g.ltg || '');
-  $('rparts').innerHTML = '';
-  [['p-a', 'Action', g.goal.action], ['p-c', 'Conditions', g.goal.conditions], ['p-m', 'Success measure', g.goal.success], ['p-w', 'By when', g.goal.by_when]].forEach(([cls, lab, t]) => {
+const KEY = { 'AFL footy': /afl|footy|football|match/i, 'Gaming': /gam/i, 'Music': /music|song/i, 'Cooking': /cook|recipe/i, 'Horses and farming': /horse|farm/i, 'Art and drawing': /art\b|draw|comic|sketch/i };
+function renderDraft(c, g, src){
+  $('a3meta').innerHTML = '';
+  [c.interest, c.strength, c.challenge, c.level].forEach(t => { const s = document.createElement('span'); s.textContent = t; $('a3meta').appendChild(s); });
+  const sb = document.createElement('span'); sb.className = 'src'; sb.textContent = src; $('a3meta').appendChild(sb);
+  const ltg = $('a3ltg'); ltg.textContent = ''; const b = document.createElement('b'); b.textContent = String(g.curriculum_code || ''); ltg.append('Long-term goal · ', b, ' · ' + String(g.ltg || ''));
+  $('a3parts').innerHTML = '';
+  [['p-a', 'Action', g.action], ['p-c', 'Conditions', g.conditions], ['p-m', 'Success measure', g.success], ['p-w', 'By when', g.by_when]].forEach(([cls, lab, t]) => {
     const p = document.createElement('div'); p.className = 'part ' + cls;
     const tt = document.createElement('div'); tt.className = 't'; tt.textContent = String(t || '');
     const l = document.createElement('span'); l.className = 'l'; l.textContent = lab;
-    p.append(tt, l); $('rparts').appendChild(p);
+    p.append(tt, l); $('a3parts').appendChild(p);
   });
-  $('rstrat').innerHTML = '';
-  String(g.strategies || '').split(/\n+/).filter(Boolean).forEach(line => {
-    const m = line.match(/^\s*(TEACH|PRACTISE|PRACTICE|REINFORCE|SSG)\s*:\s*(.*)$/i);
-    const li = document.createElement('li');
-    if (m){ const b = document.createElement('b'); b.textContent = (m[1].toUpperCase() === 'SSG' ? 'SSG' : m[1].charAt(0) + m[1].slice(1).toLowerCase()) + ': '; li.append(b, m[2]); } else li.textContent = line;
-    $('rstrat').appendChild(li);
-  });
-  $('rresp').textContent = g.responsible ? 'Person/s responsible: ' + g.responsible : '';
-  $('reval').textContent = String(g.evaluate || '');
+  $('a3s1').textContent = String(g.strategy || ''); $('a3s2').textContent = String(g.ssg || '');
+  const all = [g.action, g.conditions, g.strategy, g.ssg].join(' ');
+  const sw = (c.strength.split(' ').find(w => w.length > 4) || c.strength).replace(/[^a-z]/gi, '');
+  const inBank = BANK.some(r => r[0] === g.curriculum_code);
+  const checks = [
+    [inBank, 'Real curriculum code', inBank ? g.curriculum_code + ' is in the curriculum bank.' : 'Not in the bank. The app would block the build.'],
+    [/\d/.test(g.success || ''), 'Measurable', 'The success measure is a number you can check.'],
+    [KEY[c.interest].test(all) || new RegExp(sw, 'i').test(all), 'Builds on the student', 'Uses their interest or strength.'],
+    [!/will (stop|not|cease|refrain|no longer)|feel more|be more (confident|resilient)/i.test(all), 'Observable, not deficit', 'Names a skill, not a feeling or a "stop".'],
+  ];
+  $('a3checks').innerHTML = '';
+  const addCheck = (cls, mark, t, s) => {
+    const d = document.createElement('div'); d.className = 'ck ' + cls;
+    const i = document.createElement('i'); i.textContent = mark;
+    const tx = document.createElement('div'); tx.textContent = t; const sm = document.createElement('small'); sm.textContent = s; tx.appendChild(sm);
+    d.append(i, tx); $('a3checks').appendChild(d);
+  };
+  checks.forEach(([ok, t, s]) => addCheck(ok ? 'ok' : 'bad', ok ? '✓' : '!', t, s));
+  addCheck('wait', '?', 'Agreed by the SSG', 'Not yet. Only people can tick this one.');
 }
+let drafting = false;
 async function a3(k){
   show($('a3card'), k === 0);
   $('a3key').hidden = !(k === 1 && !sampleNS && !proxyKey);
-  if (k <= 1){ show($('a3pick'), k === 1); show($('a3out'), false); show($('a3think'), false); $('a3out').classList.remove('on'); show($('a3ask'), false); return; }
+  if (k <= 1){ show($('a3pick'), k === 1); show($('a3out'), false); show($('a3think'), false); $('a3goal').classList.remove('on'); show($('a3ask'), false); return; }
   if (k === 2){
     const missing = COLS.filter(c => !choice[c.key]);
     if (missing.length){ missing.forEach(c => $('col-' + c.key).classList.add('need')); cur.beat = 1; paint(); return; }
@@ -738,14 +698,14 @@ async function a3(k){
     await bankReady;
     const codes = codesFor(choice.challenge, choice.level);
     let g = await liveDraft(choice, codes), src = 'Live AI draft';
-    if (!g){ g = preparedDraft(choice, codes); src = 'Prepared draft (offline)'; }
+    if (!g){ g = prepared(choice, codes); src = 'Prepared draft (offline)'; }
     drafting = false;
-    renderStyled(choice, g, src);
-    show($('a3think'), false); show($('a3out'), true);
-    const gr = $('rgrid'); gr.style.transform = '';
-    const room = 1080 - 140 - gr.offsetTop;
-    if (gr.offsetHeight > room) gr.style.transform = `scale(${room / gr.offsetHeight})`;
-    $('a3out').classList.remove('on'); await wait(60); $('a3out').classList.add('on');
+    show($('a3think'), false); renderDraft(choice, g, src); show($('a3out'), true);
+    const gl = $('a3goal'); gl.style.transform = ''; gl.classList.remove('on');
+    const room = 1080 - 150 - gl.offsetTop;   // leave space for the question to the room
+    if (gl.offsetHeight > room) gl.style.transform = `scale(${room / gl.offsetHeight})`;
+    await wait(80); gl.classList.add('on');
+    [...$('a3checks').children].forEach((d, i) => setTimeout(() => d.classList.add('in'), 2900 + i * 450));
     return;
   }
   if (k === 3) show($('a3ask'), true);
@@ -765,7 +725,7 @@ const SCENES = [
   { id: 'act3', name: 'Act 3 · Your turn', beats: 4, go: a3, notes: [
       'Act 3 title. "Your turn. Let\'s invent a student. Nobody real."',
       'Ask the room for each column: show of hands or loudest voice. Tap their picks, then press next.',
-      "The AI drafts from what the room said: long-term goal with its curriculum code, the SMART goal, adjustments and supports, and review. Read it out.",
+      'The AI drafts live from their picks, using the app\'s rules and the real curriculum bank. Read it out. Point at the checks, especially the last one.',
       'Ask: "What would you change?" Take one or two suggestions. That\'s exactly what the SSG does.'] },
   { id: 'close', name: 'Close', beats: 2, go: closeScene, notes: ['One IEP, three sections: Literacy, Numeracy, Wellbeing. Each one is a draft until the SSG agrees it.', 'Thank you. Questions. Offer to share the app with their school.'] },
 ];
