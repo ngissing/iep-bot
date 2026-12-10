@@ -122,6 +122,7 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .printer.on img:nth-child(2){transition-delay:.35s}.printer.on img:nth-child(3){transition-delay:.7s}.printer.on img:nth-child(4){transition-delay:1.05s}
 .busy{position:absolute;right:40px;top:36px;z-index:7;font:700 18px/1 var(--body);letter-spacing:.16em;color:var(--gold);text-transform:uppercase;opacity:0;transition:opacity .3s}
 .busy.on{opacity:1}
+.busy.paused{color:var(--night);background:var(--gold);padding:10px 16px;border-radius:10px;font-size:22px}
 
 /* document viewer: the Word file the app just built, rendered live */
 .docview{position:absolute;left:0;right:0;top:0;bottom:150px;z-index:7;background:#3a4256}
@@ -498,9 +499,11 @@ const A2 = [
   { note: 'Watch: password, then straight to the start form.', run: async () => { cap2('Private by design', 'Pseudonyms only, from the very first screen.'); await L.unlock(); } },
   { note: 'The fixed questions. About a minute.', run: async () => { cap2('Start with what you know', 'Year level, working levels, diagnosis, timeframe.'); zoom('#startForm', 1.15, 1.9); await wait(900); await L.fillForm(); } },
   { note: 'Submit. The AI reads the form and asks for evidence and the student\'s own words.', run: async () => { camTo(null); await L.submitForm(); zoom('.log', 1.05, 1.6); cap2('A conversation', 'It asks for evidence, a strength, and what the student says.'); } },
-  { note: 'The teacher answers in plain language. Watch the plan appear on the right.', run: async () => { cap2('Talk it through', 'Plain language. No forms to wrestle.'); zoom('.ask', 1.2, 2); await L.say(0); camTo(null); cap2('The plan builds itself', 'Straight into the DET structure, as you talk.'); } },
+  { note: 'The teacher answers in plain language. Read the message out while it types. P pauses.', run: async () => { cap2('Talk it through', 'Plain language. No forms to wrestle.'); zoom('.ask', 1.2, 2); await L.say(0); zoom('.log', 1.05, 1.6); cap2('Talk it through', 'The literacy goals are drafted from what the teacher said.'); } },
+  { note: 'Zoom out: the plan has appeared on the right.', run: async () => { camTo(null); cap2('The plan builds itself', 'Straight into the DET structure, as you talk.'); } },
   { note: 'Zoom on the goal. Read it across: one sentence.', run: async () => { L.scrollTo('section.areacard', 'start'); await wait(200); zoom('section.areacard', 1.06, 2.1); cap2('One goal, one sentence', 'Action · Conditions · Success measure · By when. Anchored to VC2E6LA03.'); } },
-  { note: 'Numeracy and wellbeing, the same way. Talk over this one.', run: async () => { camTo(null); cap2('Numeracy and wellbeing', 'Same conversation, area by area.'); await L.say(1); await L.say(2); } },
+  { note: 'Numeracy, the same way.', run: async () => { cap2('Numeracy', 'Same conversation, area by area.'); zoom('.ask', 1.2, 2); await L.say(1); zoom('.log', 1.05, 1.6); } },
+  { note: 'Wellbeing: what the student says goes straight in.', run: async () => { cap2('Wellbeing', 'Including what the student says helps them.'); zoom('.ask', 1.2, 2); await L.say(2); zoom('.log', 1.05, 1.6); } },
   { note: 'The rubric scores the plan live: 17 out of 18. The missing point is fair, and the teacher decides what to do about it.', run: async () => { L.scrollTo('#rubric'); await wait(200); zoom('#rubric', 1.25, 2.2); cap2('Quality checked live', 'DET IEP Quality Checklist Rubric, indicators 2–7.'); } },
   { note: 'Now we sabotage it: an invented curriculum code.', run: async () => { L.inventCode(); L.scrollTo('#checks'); await wait(250); zoom('#checks', 1.3, 2.3); cap2('No invented codes', 'A code that isn\'t in the curriculum blocks the build.'); } },
   { note: 'And someone types a real name and a date of birth.', run: async () => { L.fixCode(); camTo(null); await wait(500); zoom('.ask', 1.2, 2); await L.privacy(); zoom('.log', 1.05, 1.5); cap2('Privacy guard', 'Blocked before anything leaves the browser.'); } },
@@ -553,7 +556,8 @@ async function a2(k){
   if (!L){ try { await appLoaded; } catch (e) { return; } }
   a2busy = true; $('busy').classList.add('on');
   try { await A2[k].run(); } catch (e) { console.error(e); }
-  a2busy = false; $('busy').classList.remove('on');
+  a2busy = false; $('busy').classList.remove('on', 'paused'); $('busy').textContent = 'Playing…';
+  try { frame.contentWindow.LIVE_PAUSED = false; } catch (e) {}
   try { frame.contentWindow.document.activeElement.blur(); } catch (e) {}
   window.focus();
 }
@@ -755,9 +759,16 @@ function prev(){
   else if (cur.scene > 0){ const p = cur.scene - 1; goto(p, SCENES[p].forwardOnly ? 0 : SCENES[p].beats - 1); }
 }
 function fullscreen(){ const d = document; if (!d.fullscreenElement) d.documentElement.requestFullscreen?.().catch(() => {}); else d.exitFullscreen?.().catch(() => {}); }
+function togglePause(){
+  if (!a2busy) return;
+  const w = frame.contentWindow; w.LIVE_PAUSED = !w.LIVE_PAUSED;
+  $('busy').textContent = w.LIVE_PAUSED ? 'Paused · press P to carry on' : 'Playing…';
+  $('busy').classList.toggle('paused', w.LIVE_PAUSED);
+}
 function onKey(e){
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key;
+  if (['p', 'P', 'b', 'B', '.'].includes(k)){ e.preventDefault(); e.stopPropagation(); togglePause(); return; }
   if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(k)){ e.preventDefault(); e.stopPropagation(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)){ e.preventDefault(); e.stopPropagation(); prev(); }
   else if (k === 'n' || k === 'N'){ e.preventDefault(); $('notes').hidden = !$('notes').hidden; }

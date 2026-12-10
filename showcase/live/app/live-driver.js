@@ -4,7 +4,10 @@
    browser: scenario.js answers the AI calls with scripted replies. */
 (function(){
   const $ = id => document.getElementById(id);
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // every pause in the replay counts only while the show isn't paused (P in the show)
+  window.LIVE_PAUSED = false;
+  const tick = () => new Promise(r => setTimeout(r, 40));
+  const wait = async ms => { let t = 0; while (t < ms){ await tick(); if (!window.LIVE_PAUSED) t += 40; } };
   window.SHOWCASE_DELAY = 1700;   // how long the "AI" thinks, so the typing dots are seen
 
   // Where .docx files can't be served (a published artifact), load the same DET template from
@@ -53,8 +56,8 @@
     async submitForm(){ document.querySelector('.sf-go').classList.add('live-hl'); await wait(500); SHOWCASE.submitForm(); await wait(SHOWCASE_DELAY + 500); },
     async say(i){
       const box = $('in');
-      await typeInto(box, SHOWCASE.teacher[i], 55);
-      await wait(400);
+      await typeInto(box, SHOWCASE.teacher[i], 30);
+      await wait(1800);   // hold the finished message so the room can read it
       box.value = ''; box.style.height = 'auto';
       await ask(SHOWCASE.teacher[i]);
       grow();
@@ -74,7 +77,7 @@
     fixCode(){ plan.areas.literacy.ltg = plan.areas.literacy.ltg.replace('VC2E6LA99', 'VC2E6LA03'); render(); grow(); },
     async privacy(){
       const t = 'Jordan Smith was born 12/03/2011';
-      await typeInto($('in'), t, 40); await wait(300);
+      await typeInto($('in'), t, 22); await wait(1800);
       $('in').value = '';
       await ask(t);
     },
