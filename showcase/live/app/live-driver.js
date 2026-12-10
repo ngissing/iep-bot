@@ -81,6 +81,13 @@
       $('in').value = '';
       await ask(t);
     },
+    // Act 3: show one drafted area exactly as the app renders it (its own form, checks and rubric)
+    showArea(area, a, assess){
+      SHOWCASE.unlock(); removeStartForm();
+      plan = blankPlan(); plan.year_level = '9'; plan.assess = assess || '';
+      Object.assign(plan.areas[area], a);
+      phase = 4; rail(); render(); grow();
+    },
     // the same .docx the Build button makes, as bytes for the show to render
     async docBytes(){ const b = await fill(personify(plan)); return b.arrayBuffer(); },
     async build(){ $('build').classList.add('live-hl'); await wait(500); $('build').click(); await wait(1200); $('build').classList.remove('live-hl'); },

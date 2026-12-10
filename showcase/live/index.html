@@ -141,7 +141,7 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .a3-key input:focus{outline:none;border-color:var(--gold)}
 .a3-key .ok{color:var(--green);font-weight:700}.a3-key .bad{color:var(--red);font-weight:700}
 .a3-go{position:absolute;right:110px;bottom:80px;font:700 38px/1 var(--display);color:var(--night);background:var(--gold);border:0;border-radius:20px;padding:26px 44px;cursor:pointer}
-.a3-out{position:absolute;inset:0;padding:90px 110px}
+.a3-out{position:absolute;inset:0;padding:0}
 .a3-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:34px;max-width:1120px}
 .a3-meta span{font:700 26px/1 var(--body);color:var(--night);background:var(--peri);border-radius:999px;padding:12px 22px}
 .a3-meta span.src{background:transparent;color:var(--gold);border:2px solid var(--gold)}
@@ -271,14 +271,8 @@ body:hover .hud,.hud:focus-within{opacity:1}
     </div>
     <div class="thinking fade hide" id="a3think"><span>Drafting</span><div class="dots3"><b></b><b></b><b></b></div></div>
     <div class="a3-out fade hide" id="a3out">
-      <div class="a3-meta" id="a3meta"></div>
-      <div class="goal" id="a3goal" style="max-width:1120px">
-        <div class="ltg" id="a3ltg"></div>
-        <div class="parts" id="a3parts"></div>
-        <div class="a3-strat"><div><b>Strategy</b><span id="a3s1"></span></div><div><b>SSG</b><span id="a3s2"></span></div></div>
-      </div>
-      <div class="checks" id="a3checks"></div>
-      <div class="ask-room fade hide" id="a3ask">What would you change? That's the SSG's job.</div>
+      <div class="appcam" id="cam3"><iframe id="app3" title="IEP Goal Builder showing the audience's draft" tabindex="-1"></iframe></div>
+      <div class="capbar"><small id="a3capk"></small><div id="a3capt"></div></div>
     </div>
   </section>
 
@@ -626,80 +620,109 @@ async function viaProxy(prompt){
   const a = text.indexOf('{'), b = text.lastIndexOf('}');
   return a > -1 && b > a ? JSON.parse(text.slice(a, b + 1)) : null;
 }
+const AREA_KEY = { 'English': 'literacy', 'Mathematics': 'numeracy', 'Personal and Social Capability': 'wellbeing' };
+const RESP = { literacy: 'English teacher; parent/carer', numeracy: 'Maths teacher; parent/carer', wellbeing: 'Wellbeing leader; classroom teachers; student' };
+function stage1(c){
+  return `STRENGTHS AND INTERESTS\nInterest: ${c.interest}. Strength: ${c.strength}.\n\nENTRY-LEVEL SKILLS (by area)\nWorking at ${c.level} in ${CHALLENGE[c.challenge].area}.\n\nCHALLENGES AND BARRIERS\n${c.challenge}, which means support is planned around it.\n\nSTUDENT VOICE — to be gathered before the SSG`;
+}
 async function liveDraft(c, codes){
   if ((!sampleNS && !proxyKey) || !codes.length) return null;
   const spec = CHALLENGE[c.challenge];
-  const prompt = `You draft ONE goal for a Victorian government school Individual Education Plan (IEP), for a FICTIONAL Year 9 student an audience has just invented. Follow these rules exactly.
-- "ltg": the long-term goal, ONE sentence starting "By the end of Term 3, the student will", rewritten from ONE content description in the list below as an observable student action.
-- "curriculum_code": copy the code of that content description EXACTLY from the list. Never invent or alter a code.
-- A short-term SMART goal in four parts: "action" (starts with "will" and an observable verb), "conditions" (where, with what support; it must visibly use the student's interest or strength), "success" (a count, rate or threshold containing a number), "by_when" ("by the end of Term 3").
-- Never deficit framing ("will stop", "will not"). Never internal states ("feel more confident", "be more resilient").
-- "strategy": one sentence on how to teach it, using the interest. "ssg": one sentence on how a family member or wellbeing staff member supports it.
-- Say "the student", never a name. Australian English. Keep each part short enough for a projector.
+  const prompt = `You draft ONE area of a Victorian government school Individual Education Plan (IEP), in the DET IEP template's format, for a FICTIONAL Year 9 student an audience has just invented. Follow these rules exactly.
+- "ltg": the long-term goal, ONE sentence starting "By the end of Term 3, the student will", rewritten from ONE content description below as an observable student action.
+- "curriculum_code": the code of that content description, copied EXACTLY from the list. Never invent or alter a code.
+- "goal": one short-term SMART goal in four parts: "action" (starts with "will" and an observable verb), "conditions" (where, with whom, with what support; it must visibly use the student's interest or strength), "success" (a count, rate or threshold containing a number), "by_when" ("by the end of Term 3").
+- "strategies": ONE string of four lines, each starting with its label: "TEACH: ..." (how it is explicitly taught), "PRACTISE: ..." (varied practice), "REINFORCE: ..." (how success is acknowledged), "SSG: ..." (how a family member or wellbeing staff member supports it). Use the interest and strength. Separate the lines with a newline.
+- "responsible": who carries it out, e.g. "Maths teacher; parent/carer".
+- "evaluate": when it is reviewed and what evidence is used (work samples, weekly checks, an observation tally).
+- Never deficit framing ("will stop", "will not"). Never internal states ("feel more confident"). Say "the student", never a name. Australian English. Keep it concise.
 Student: interest "${c.interest}"; strength "${c.strength}"; challenge "${c.challenge}"; working at ${c.level} in ${spec.area}.
 Content descriptions you may use (code | level | description):
 ${codes.map(r => `${r[0]} | ${r[2]} | ${r[4]}`).join('\n')}
-Return JSON only, no prose: {"ltg":"","curriculum_code":"","action":"","conditions":"","success":"","by_when":"","strategy":"","ssg":""}`;
-  const timeout = new Promise(r => setTimeout(() => r(null), 30000));
-  try { const v = await Promise.race([sampleNS ? sampleNS.json(prompt, { modelTier: 'default', cache: false }) : viaProxy(prompt), timeout]); return v && v.action ? v : null; }
+Return JSON only, no prose: {"ltg":"","curriculum_code":"","goal":{"action":"","conditions":"","success":"","by_when":""},"strategies":"","responsible":"","evaluate":""}`;
+  const timeout = new Promise(r => setTimeout(() => r(null), 40000));
+  try { const v = await Promise.race([sampleNS ? sampleNS.json(prompt, { modelTier: 'default', cache: false }) : viaProxy(prompt), timeout]); return v && v.goal && v.goal.action ? v : null; }
   catch (e) { return null; }
 }
-const KEY = { 'AFL footy': /afl|footy|football|match/i, 'Gaming': /gam/i, 'Music': /music|song/i, 'Cooking': /cook|recipe/i, 'Horses and farming': /horse|farm/i, 'Art and drawing': /art\b|draw|comic|sketch/i };
-function renderDraft(c, g, src){
-  $('a3meta').innerHTML = '';
-  [c.interest, c.strength, c.challenge, c.level].forEach(t => { const s = document.createElement('span'); s.textContent = t; $('a3meta').appendChild(s); });
-  const sb = document.createElement('span'); sb.className = 'src'; sb.textContent = src; $('a3meta').appendChild(sb);
-  const ltg = $('a3ltg'); ltg.textContent = ''; const b = document.createElement('b'); b.textContent = String(g.curriculum_code || ''); ltg.append('Long-term goal · ', b, ' · ' + String(g.ltg || ''));
-  $('a3parts').innerHTML = '';
-  [['p-a', 'Action', g.action], ['p-c', 'Conditions', g.conditions], ['p-m', 'Success measure', g.success], ['p-w', 'By when', g.by_when]].forEach(([cls, lab, t]) => {
-    const p = document.createElement('div'); p.className = 'part ' + cls;
-    const tt = document.createElement('div'); tt.className = 't'; tt.textContent = String(t || '');
-    const l = document.createElement('span'); l.className = 'l'; l.textContent = lab;
-    p.append(tt, l); $('a3parts').appendChild(p);
-  });
-  $('a3s1').textContent = String(g.strategy || ''); $('a3s2').textContent = String(g.ssg || '');
-  const all = [g.action, g.conditions, g.strategy, g.ssg].join(' ');
-  const sw = (c.strength.split(' ').find(w => w.length > 4) || c.strength).replace(/[^a-z]/gi, '');
-  const inBank = BANK.some(r => r[0] === g.curriculum_code);
-  const checks = [
-    [inBank, 'Real curriculum code', inBank ? g.curriculum_code + ' is in the curriculum bank.' : 'Not in the bank. The app would block the build.'],
-    [/\d/.test(g.success || ''), 'Measurable', 'The success measure is a number you can check.'],
-    [KEY[c.interest].test(all) || new RegExp(sw, 'i').test(all), 'Builds on the student', 'Uses their interest or strength.'],
-    [!/will (stop|not|cease|refrain|no longer)|feel more|be more (confident|resilient)/i.test(all), 'Observable, not deficit', 'Names a skill, not a feeling or a "stop".'],
-  ];
-  $('a3checks').innerHTML = '';
-  const addCheck = (cls, mark, t, s) => {
-    const d = document.createElement('div'); d.className = 'ck ' + cls;
-    const i = document.createElement('i'); i.textContent = mark;
-    const tx = document.createElement('div'); tx.textContent = t; const sm = document.createElement('small'); sm.textContent = s; tx.appendChild(sm);
-    d.append(i, tx); $('a3checks').appendChild(d);
-  };
-  checks.forEach(([ok, t, s]) => addCheck(ok ? 'ok' : 'bad', ok ? '✓' : '!', t, s));
-  addCheck('wait', '?', 'Agreed by the SSG', 'Not yet. Only people can tick this one.');
+/* The prepared draft, in the same shape, for when no AI is available */
+function preparedDraft(c, codes){
+  const p = prepared(c, codes);
+  return { ltg: p.ltg, curriculum_code: p.curriculum_code,
+    goal: { action: p.action, conditions: p.conditions, success: p.success, by_when: p.by_when },
+    strategies: `TEACH: ${p.strategy}\nPRACTISE: Short, regular tasks three times a week, using the student's interest.\nREINFORCE: Specific praise naming the skill; the student tracks their own progress.\nSSG: ${p.ssg}`,
+    responsible: RESP[AREA_KEY[CHALLENGE[c.challenge].area]], evaluate: 'Review at week 5 and at the Term 3 SSG, using work samples and a weekly tally against the success measure.' };
 }
-let drafting = false;
+/* What the app stores for an area (the same shape the app's AI patches in) */
+function toApp(g){
+  const row = BANK.find(r => r[0] === g.curriculum_code);
+  const link = row ? `${row[0]} | ${row[1]} | ${row[2]} | ${row[3]}` : String(g.curriculum_code || 'code to be confirmed by teacher');
+  return { ltg: `${String(g.ltg || '')}\nCurriculum link: ${link}`,
+    goals: [{ n: '1', action: String(g.goal.action || ''), conditions: String(g.goal.conditions || ''), success: String(g.goal.success || ''), by_when: String(g.goal.by_when || 'by the end of Term 3') }],
+    strategies: [{ goal: '1', strategies: String(g.strategies || ''), responsible: String(g.responsible || '') }],
+    evaluate: String(g.evaluate || '') };
+}
+
+/* The real app, in its own frame for Act 3 */
+const frame3 = $('app3'), cam3 = $('cam3');
+let L3 = null, app3Ready = null;
+function loadApp3(){
+  if (app3Ready) return app3Ready;
+  app3Ready = new Promise((resolve, reject) => {
+    frame3.onload = async () => {
+      try {
+        const d = frame3.contentWindow.document;
+        for (const src of ['scenario.js', 'live-driver.js']){
+          await new Promise((ok, bad) => { const sc = d.createElement('script'); sc.src = src + '?v=' + Date.now(); sc.onload = ok; sc.onerror = bad; d.body.appendChild(sc); });
+        }
+        d.addEventListener('keydown', onKey, true);
+        L3 = frame3.contentWindow.LIVE; window.focus(); resolve();
+      } catch (e) { reject(e); }
+    };
+    frame3.src = 'app/index.html?act3=' + Date.now();
+  });
+  return app3Ready;
+}
+function cam3To(r, pad = 1.08, maxS = 2.2){
+  if (!r){ cam3.style.transform = `translate(${(1920 - 1440 * S0) / 2}px,0px) scale(${S0})`; return; }
+  const sc = Math.max(S0, Math.min(maxS, 1920 / (r.w * pad), VIEW_H / (r.h * pad)));
+  let tx = 960 - (r.x + r.w / 2) * sc, ty = VIEW_H / 2 - (r.y + r.h / 2) * sc;
+  tx = Math.min(0, Math.max(1920 - 1440 * sc, tx)); ty = Math.min(0, Math.max(VIEW_H - 900 * sc, ty));
+  cam3.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
+}
+const unite = (a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }; };
+let drafting = false, a3area = 'literacy', a3src = '';
+function cap3(k, t){ $('a3capk').textContent = k; $('a3capt').textContent = t; }
 async function a3(k){
   show($('a3card'), k === 0);
   $('a3key').hidden = !(k === 1 && !sampleNS && !proxyKey);
-  if (k <= 1){ show($('a3pick'), k === 1); show($('a3out'), false); show($('a3think'), false); $('a3goal').classList.remove('on'); show($('a3ask'), false); return; }
+  if (k === 0) loadApp3().catch(() => {});
+  if (k <= 1){ show($('a3pick'), k === 1); show($('a3out'), false); show($('a3think'), false); return; }
   if (k === 2){
     const missing = COLS.filter(c => !choice[c.key]);
     if (missing.length){ missing.forEach(c => $('col-' + c.key).classList.add('need')); cur.beat = 1; paint(); return; }
-    show($('a3pick'), false); show($('a3think'), true); show($('a3out'), false); show($('a3ask'), false); drafting = true;
+    show($('a3pick'), false); show($('a3think'), true); show($('a3out'), false); drafting = true;
     await bankReady;
     const codes = codesFor(choice.challenge, choice.level);
-    let g = await liveDraft(choice, codes), src = 'Live AI draft';
-    if (!g){ g = prepared(choice, codes); src = 'Prepared draft (offline)'; }
+    let g = await liveDraft(choice, codes); a3src = 'Live AI draft';
+    if (!g){ g = preparedDraft(choice, codes); a3src = 'Prepared draft (offline)'; }
+    try { await loadApp3(); } catch (e) {}
+    a3area = AREA_KEY[CHALLENGE[choice.challenge].area];
     drafting = false;
-    show($('a3think'), false); renderDraft(choice, g, src); show($('a3out'), true);
-    const gl = $('a3goal'); gl.style.transform = ''; gl.classList.remove('on');
-    const room = 1080 - 150 - gl.offsetTop;   // leave space for the question to the room
-    if (gl.offsetHeight > room) gl.style.transform = `scale(${room / gl.offsetHeight})`;
-    await wait(80); gl.classList.add('on');
-    [...$('a3checks').children].forEach((d, i) => setTimeout(() => d.classList.add('in'), 2900 + i * 450));
+    if (!L3){ show($('a3think'), false); cap3('Unavailable', 'The app could not load here.'); show($('a3out'), true); return; }
+    L3.showArea(a3area, toApp(g), stage1(choice));
+    const sel = `#areas section.areacard:nth-child(${['literacy', 'numeracy', 'wellbeing'].indexOf(a3area) + 1})`;
+    L3.scrollTo(sel, 'start'); await wait(150);
+    cam3.style.transition = 'none'; cam3To(L3.rect(sel)); void cam3.offsetWidth; cam3.style.transition = '';
+    show($('a3think'), false); show($('a3out'), true);
+    cap3(a3src, `${choice.interest} · ${choice.strength} · ${choice.challenge} · ${choice.level}. This is exactly what the app produces.`);
     return;
   }
-  if (k === 3) show($('a3ask'), true);
+  if (k === 3 && L3){
+    L3.scrollTo('#rubric', 'start'); await wait(150);
+    const r1 = L3.rect('#rubric'), r2 = L3.rect('#checks');
+    cam3To(r1 && r2 ? unite(r1, r2) : r1, 1.1, 1.9);
+    cap3('Checked by the app', "Real code, measurable, DET rubric. Agreed by the SSG? Not yet. What would you change? That's the SSG's job.");
+  }
 }
 
 /* =====================================================================
@@ -716,7 +739,7 @@ const SCENES = [
   { id: 'act3', name: 'Act 3 · Your turn', beats: 4, go: a3, notes: [
       'Act 3 title. "Your turn. Let\'s invent a student. Nobody real."',
       'Ask the room for each column: show of hands or loudest voice. Tap their picks, then press next.',
-      'The AI drafts live from their picks, using the app\'s rules and the real curriculum bank. Read it out. Point at the checks, especially the last one.',
+      "The AI drafts from their picks and the draft appears in the real app: long-term goal with its curriculum link, the SMART goal, strategies and review. Read it out.",
       'Ask: "What would you change?" Take one or two suggestions. That\'s exactly what the SSG does.'] },
   { id: 'close', name: 'Close', beats: 2, go: closeScene, notes: ['One IEP, three sections: Literacy, Numeracy, Wellbeing. Each one is a draft until the SSG agrees it.', 'Thank you. Questions. Offer to share the app with their school.'] },
 ];
