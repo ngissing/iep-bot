@@ -101,6 +101,15 @@ mark.str{background:none;color:var(--gold);box-shadow:inset 0 -10px 0 rgba(216,1
 .ocard code{font:700 22px/1 var(--mono);color:var(--c)}
 .ocard p{font:400 30px/1.35 var(--body);color:var(--ink);margin:18px 0 0}
 
+/* title slide */
+.t-wrap{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.t-logo{display:inline-flex;align-self:flex-start;background:#fff;border-radius:20px;padding:16px 24px}.t-logo img{height:84px;display:block}
+.t-title{font:700 150px/1 var(--display);color:var(--ink);margin:10px 0 0}
+.t-sub{font:400 40px/1.35 var(--body);color:var(--muted);margin:0;max-width:34ch}
+.t-who{display:flex;gap:22px;align-items:baseline;font:400 32px/1.3 var(--body);color:var(--peri)}.t-who b{color:var(--ink);font-weight:700;font-size:38px}
+.t-li{margin-top:18px;max-width:1300px;background:var(--panel);border:2px solid var(--gold);border-radius:22px;padding:28px 34px;font:400 36px/1.4 var(--body);color:var(--ink)}
+.t-li small{display:block;font:700 22px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+
 /* ===== Act 2 ===== */
 .appcam{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
 .appcam iframe{width:1440px;height:900px;border:0;display:block;background:#fff;pointer-events:none;border-radius:6px}
@@ -201,6 +210,18 @@ body:hover .hud,.hud:focus-within{opacity:1}
 </style>
 
 <div id="viewport"><div id="stage">
+
+  <!-- ================= TITLE ================= -->
+  <section class="scene" id="intro" aria-label="Title">
+    <div class="t-wrap">
+      <div class="t-logo"><img src="img/nefln-logo.png" alt="North East Flexible Learning Network"></div>
+      <h1 class="t-title">IEP Goal Builder</h1>
+      <p class="t-sub">Curriculum-linked IEP goals, drafted from what you know about the student.</p>
+      <!-- presenter: change your name and role on the next line -->
+      <div class="t-who"><b>Nick Gissing</b><span>Wodonga Flexible Learning Centre</span></div>
+      <div class="t-li"><small>Learning intention</small>We are learning how the IEP Goal Builder helps teachers write quality, curriculum-linked IEP goals in less time.</div>
+    </div>
+  </section>
 
   <!-- ================= ACT 1 ================= -->
   <section class="scene" id="act1" aria-label="Act 1: it starts with the student">
@@ -449,7 +470,7 @@ function a1(k){
   on('a1cap', !!c); if (c){ $('a1capk').textContent = c[0]; $('a1capt').textContent = c[1]; }
 }
 // chips are positioned from their measured size, so place them again once the font has loaded
-if (document.fonts) document.fonts.ready.then(() => { if (cur.scene === 0) placeChips(cur.beat - 1); });
+if (document.fonts) document.fonts.ready.then(() => { if (SCENES[cur.scene].id === 'act1') placeChips(cur.beat - 1); });
 
 /* =====================================================================
    ACT 2 — the real app plays itself
@@ -711,6 +732,7 @@ function closeScene(k){ $('trio').classList.toggle('on', k >= 0); show($('final'
    Running order, notes, controls
    ===================================================================== */
 const SCENES = [
+  { id: 'intro', name: 'Title', beats: 1, go: () => {}, notes: ['Welcome. Introduce yourself and read the learning intention. Then: three acts, about fifteen minutes.'] },
   { id: 'act1', name: 'Act 1 · It starts with you', beats: A1.length + 1, go: k => a1(k - 1), notes: ['Act 1 title. Three acts, about fifteen minutes. First: it starts with the student.', ...A1.map(b => b.note)] },
   { id: 'act2', name: 'Act 2 · The app, live', beats: A2.length, go: a2, notes: A2.map(b => b.note), forwardOnly: true },
   { id: 'act3', name: 'Act 3 · Your turn', beats: 4, go: a3, notes: [
@@ -764,10 +786,10 @@ function onKey(e){
   else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)){ e.preventDefault(); e.stopPropagation(); prev(); }
   else if (k === 'n' || k === 'N'){ e.preventDefault(); $('notes').hidden = !$('notes').hidden; }
   else if (k === 'f' || k === 'F'){ e.preventDefault(); fullscreen(); }
-  else if (['1', '2', '3', '4'].includes(k) && !a2busy && !drafting){ e.preventDefault(); goto(+k - 1, 0); }
+  else if (['0', '1', '2', '3', '4'].includes(k) && !a2busy && !drafting){ e.preventDefault(); goto(+k, 0); }
 }
 document.addEventListener('keydown', onKey);
-$('a3go').onclick = e => { e.stopPropagation(); if (cur.scene === 2 && cur.beat === 1) next(); };
+$('a3go').onclick = e => { e.stopPropagation(); if (SCENES[cur.scene].id === 'act3' && cur.beat === 1) next(); };
 $('a3pw').addEventListener('keydown', e => e.stopPropagation());        // typing the password must not advance the show
 $('a3pw').addEventListener('change', async () => {
   const key = $('a3pw').value.trim(), msg = $('a3keymsg');
